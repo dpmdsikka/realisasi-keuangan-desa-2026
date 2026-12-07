@@ -8,8 +8,13 @@
 :root{--navy:#142b43;--blue:#28618b;--teal:#16877c;--gold:#d99b32;--red:#c65c55;--ink:#25384a;--muted:#718196;--line:#e5ebf1;--bg:#f2f5f8;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
 header{background:linear-gradient(115deg,#12283f,#20577c);color:white;padding:32px clamp(18px,4vw,58px) 37px;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;right:-80px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
-.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b7d1e5;font-weight:800}h1{font-size:clamp(24px,4vw,38px);margin:10px 0 7px;letter-spacing:-.8px}.subtitle{font-size:14px;color:#d3e1ec}.asof{display:inline-block;margin-top:17px;border:1px solid #ffffff40;border-radius:30px;padding:7px 12px;font-size:11px;color:#e3edf5}
+header:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;right:-80px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;pointer-events:none}
+.header-inner{max-width:1450px;margin:auto;display:flex;align-items:center;gap:22px;position:relative;z-index:1}
+.logo-sikka{width:76px;height:auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.3));flex-shrink:0}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b7d1e5;font-weight:800}
+h1{font-size:clamp(24px,4vw,38px);margin:8px 0 7px;letter-spacing:-.8px}
+.subtitle{font-size:14px;color:#d3e1ec}
+.asof{display:inline-block;margin-top:15px;border:1px solid #ffffff40;border-radius:30px;padding:7px 12px;font-size:11px;color:#e3edf5}
 main{max-width:1450px;margin:auto;padding:23px clamp(14px,3vw,38px) 42px}
 .panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #19324b09}
 .filters{display:grid;grid-template-columns:1.2fr 1.2fr 1.4fr auto auto;gap:13px;padding:17px 18px;align-items:end}
@@ -29,7 +34,7 @@ button.btn-sync{background:#16877c;color:white}button.btn-sync:hover{background:
 .tabletop{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.tabletop h3{font-size:14px;margin:0}.tableactions{display:flex;gap:8px;align-items:center}.tableactions input{max-width:230px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1120px}th,td{padding:11px 12px;text-align:right;border-bottom:1px solid #edf1f5;font-size:11px;white-space:nowrap}th{background:#f8fafc;color:#65768a;text-transform:uppercase;font-size:9px;letter-spacing:.55px;position:sticky;top:0}th:nth-child(2),th:nth-child(3),td:nth-child(2),td:nth-child(3){text-align:left}tbody tr:hover{background:#f8fbfd}td:first-child,th:first-child{text-align:center}.pct{font-weight:800;color:#176e67}.empty{text-align:center;padding:28px;color:#8190a1}.footer{text-align:center;font-size:10px;color:#8795a5;margin-top:20px}
 .loading-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,0.85);display:flex;justify-content:center;align-items:center;z-index:9999;font-weight:bold;color:var(--navy)}
 @media(max-width:900px){.filters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.twocol{grid-template-columns:1fr}}
-@media(max-width:520px){.filters{grid-template-columns:1fr}.tabletop{align-items:flex-start;flex-direction:column}.tableactions{width:100%}.tableactions input{max-width:none}.heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.header-inner{flex-direction:column;align-items:flex-start;gap:14px}.logo-sikka{width:62px}.filters{grid-template-columns:1fr}.tabletop{align-items:flex-start;flex-direction:column}.tableactions{width:100%}.tableactions input{max-width:none}.heading{align-items:flex-start;flex-direction:column}}
 @media print{body{background:white}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.filters,.tableactions,button{display:none!important}.panel{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -38,10 +43,18 @@ button.btn-sync{background:#16877c;color:white}button.btn-sync:hover{background:
 <div id="loader" class="loading-overlay">Memuat data realisasi keuangan terbaru...</div>
 
 <header>
-  <div class="eyebrow">Monitoring Keuangan Desa · Kabupaten Sikka</div>
-  <h1>Realisasi Dana Desa</h1>
-  <div class="subtitle">Dashboard progres pencairan Alokasi Dana Desa (ADD), Dana Desa (DDS), dan dana lainnya</div>
-  <div class="asof" id="lastUpdate">REAL-TIME GOOGLE SHEETS</div>
+  <div class="header-inner">
+    <img src="https://bapelitbang.sikkakab.go.id/profilsikka/23529sikka_baru_PNG_500px.png"
+         alt="Logo Kabupaten Sikka"
+         class="logo-sikka"
+         onerror="this.style.display='none'">
+    <div>
+      <div class="eyebrow">Monitoring Keuangan Desa · Kabupaten Sikka</div>
+      <h1>Realisasi Dana Desa</h1>
+      <div class="subtitle">Dashboard progres pencairan Alokasi Dana Desa (ADD), Dana Desa (DDS), dan dana lainnya</div>
+      <div class="asof" id="lastUpdate">REAL-TIME GOOGLE SHEETS</div>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -119,6 +132,12 @@ function getVal(obj, keys) {
   return '';
 }
 
+function getNum(obj, key) {
+  if (!obj) return 0;
+  let val = obj[key] ?? obj[key.toLowerCase()] ?? obj[key.toUpperCase()] ?? 0;
+  return Number(val) || 0;
+}
+
 function getKec(x) { return getVal(x, ['kecamatan', 'Kecamatan', 'KECAMATAN', 'kec']); }
 function getDesa(x) { return getVal(x, ['desa', 'Desa', 'DESA', 'namadesa']); }
 
@@ -135,6 +154,7 @@ async function fetchData() {
   $('loader').style.display = 'flex';
   try {
     const res = await fetch(GOOGLE_SCRIPT_URL);
+    if (!res.ok) throw new Error('HTTP error ' + res.status);
     DATA = await res.json();
     initFilterKecamatan();
     syncDesa();
@@ -169,10 +189,7 @@ function rowsNow() {
 }
 
 function sum(a, key) { 
-  return a.reduce((t, x) => {
-    let val = x[key] ?? x[key.toLowerCase()] ?? 0;
-    return t + (Number(val) || 0);
-  }, 0); 
+  return a.reduce((t, x) => t + getNum(x, key), 0); 
 }
 
 function render() {
@@ -191,7 +208,7 @@ function render() {
       <span><b>${name}</b></span>
       <div class="track">
         <i class="seg" style="width:100%;background:#28618b"></i>
-        <i class="seg" style="width:${pct(r, p)}%;background:#168b83;margin-left:-100%"></i>
+        <i class="seg" style="width:${Math.min(100, pct(r, p))}%;background:#168b83;margin-left:-100%"></i>
       </div>
       <span class="val">${fmtPct(pct(r, p))}</span>
     </div>
@@ -219,28 +236,67 @@ function render() {
     return `
       <div class="barrow">
         <span title="${esc(k)}"><b>${esc(k)}</b></span>
-        <div class="track"><i class="seg" style="width:${pct(r, p)}%;background:#168b83"></i></div>
+        <div class="track"><i class="seg" style="width:${Math.min(100, pct(r, p))}%;background:#168b83"></i></div>
         <span class="val">${fmtPct(pct(r, p))}</span>
       </div>`;
   }).join('') : '<div class="empty">Tidak ada data untuk filter ini.</div>';
 
   $('count').textContent = n + ' desa ditampilkan';
   
-  $('tbody').innerHTML = a.length ? a.slice().sort((x, y) => getKec(x).localeCompare(getKec(y), 'id') || getDesa(x).localeCompare(getDesa(y), 'id')).map((x, i) => `
+  const sortedRows = a.slice().sort((x, y) => getKec(x).localeCompare(getKec(y), 'id') || getDesa(x).localeCompare(getDesa(y), 'id'));
+
+  $('tbody').innerHTML = sortedRows.length ? sortedRows.map((x, i) => `
     <tr>
       <td>${i + 1}</td>
       <td>${esc(getKec(x))}</td>
       <td><b>${esc(getDesa(x))}</b></td>
-      <td>${rupiah(x.totalDana)}</td>
-      <td>${rupiah(x.paguADD)}</td>
-      <td>${rupiah(x.realisasiADD)}</td>
-      <td class="pct">${fmtPct(x.persenADD)}</td>
-      <td>${rupiah(x.paguDDS)}</td>
-      <td>${rupiah(x.realisasiDDS)}</td>
-      <td class="pct">${fmtPct(x.persenDDS)}</td>
-      <td>${rupiah(x.danaLainnya)}</td>
-      <td><b>${rupiah(x.totalRealisasi)}</b></td>
+      <td>${rupiah(getNum(x, 'totalDana'))}</td>
+      <td>${rupiah(getNum(x, 'paguADD'))}</td>
+      <td>${rupiah(getNum(x, 'realisasiADD'))}</td>
+      <td class="pct">${fmtPct(getNum(x, 'persenADD'))}</td>
+      <td>${rupiah(getNum(x, 'paguDDS'))}</td>
+      <td>${rupiah(getNum(x, 'realisasiDDS'))}</td>
+      <td class="pct">${fmtPct(getNum(x, 'persenDDS'))}</td>
+      <td>${rupiah(getNum(x, 'danaLainnya'))}</td>
+      <td><b>${rupiah(getNum(x, 'totalRealisasi'))}</b></td>
     </tr>`).join('') : '<tr><td colspan="12" class="empty">Tidak ada data sesuai filter.</td></tr>';
+}
+
+// Fungsi Ekspor ke CSV
+function downloadCSV() {
+  const rows = rowsNow().slice().sort((x, y) => getKec(x).localeCompare(getKec(y), 'id') || getDesa(x).localeCompare(getDesa(y), 'id'));
+  if (!rows.length) {
+    alert('Tidak ada data untuk diunduh.');
+    return;
+  }
+  const headers = ['No', 'Kecamatan', 'Desa', 'Total Dana', 'Pagu ADD', 'Realisasi ADD', '% ADD', 'Pagu DDS', 'Realisasi DDS', '% DDS', 'Dana Lainnya', 'Total Realisasi'];
+  const csvLines = [headers.join(',')];
+  
+  rows.forEach((x, i) => {
+    const line = [
+      i + 1,
+      `"${getKec(x).replace(/"/g, '""')}"`,
+      `"${getDesa(x).replace(/"/g, '""')}"`,
+      getNum(x, 'totalDana'),
+      getNum(x, 'paguADD'),
+      getNum(x, 'realisasiADD'),
+      getNum(x, 'persenADD').toFixed(2),
+      getNum(x, 'paguDDS'),
+      getNum(x, 'realisasiDDS'),
+      getNum(x, 'persenDDS').toFixed(2),
+      getNum(x, 'danaLainnya'),
+      getNum(x, 'totalRealisasi')
+    ];
+    csvLines.push(line.join(','));
+  });
+
+  const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `Realisasi_Dana_Desa_Sikka_${new Date().toISOString().slice(0,10)}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 // Event Listeners
@@ -249,12 +305,12 @@ $('desa').addEventListener('change', render);
 $('search').addEventListener('input', render);
 $('reset').addEventListener('click', () => { $('kec').value = ''; $('desa').value = ''; $('search').value = ''; syncDesa(); render(); });
 $('sync').addEventListener('click', fetchData);
+$('csv').addEventListener('click', downloadCSV);
 
 // Auto-Refresh tiap 5 menit
 setInterval(fetchData, 300000);
 
-// Inisialisasi awal
-fetchData();
+// Inisialisasi awal (cukup dipanggil 1 kali)
 fetchData();
 </script>
 </body>
