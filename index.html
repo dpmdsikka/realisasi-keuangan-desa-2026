@@ -331,7 +331,7 @@ tbody tr:hover{background:#f1f7fc}
       <!-- Panel Daftar Registrasi Bendahara -->
       <div id="auth-register" class="auth-panel">
         <h2>Registrasi Akun Bendahara Desa</h2>
-        <p>Daftarkan akun bendahara desa. Password otomatis dienkripsi SHA-256 sebelum disimpan.</p>
+        <p>Daftarkan akun bendahara desa. Pilihan desa otomatis menyesuaikan kecamatan dan password dienkripsi SHA-256.</p>
         <form id="registerForm">
           <div class="form-group">
             <label for="regNama">Nama Lengkap Bendahara</label>
@@ -343,7 +343,7 @@ tbody tr:hover{background:#f1f7fc}
           </div>
           <div class="form-group">
             <label for="regDesa">Desa</label>
-            <input id="regDesa" list="listDesa" required placeholder="Pilih atau ketik Desa">
+            <input id="regDesa" list="listDesa_reg" required placeholder="Pilih atau ketik Desa sesuai Kecamatan">
           </div>
           <div class="form-group">
             <label for="regUser">Username</label>
@@ -366,15 +366,15 @@ tbody tr:hover{background:#f1f7fc}
       </div>
 
       <div class="sub-tabs">
-        <button class="sub-tab-btn active" data-subtab="sub-pagu">📑 Input / Update Pagu Anggaran Desa</button>
-        <button class="sub-tab-btn" data-subtab="sub-pencairan">💸 Input Pencairan Dana</button>
+        <button class="sub-tab-btn active" data-subtab="sub-pagu">📑 Pembaruan Pagu Anggaran Desa</button>
+        <button class="sub-tab-btn" data-subtab="sub-pencairan">💸 Formulir Pencairan Dana Desa</button>
       </div>
 
-      <!-- SUB-MENU 2A: FORM INPUT / UPDATE PAGU DESA -->
+      <!-- SUB-MENU 2A: PEMBARUAN PAGU ANGGARAN DESA -->
       <div id="sub-pagu" class="sub-view">
         <section class="panel" style="padding:22px">
-          <h3 style="margin:0 0 4px;color:var(--navy)">Input / Pembaruan Pagu Anggaran Desa</h3>
-          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Jika nama desa sudah terdaftar pada tahun anggaran yang sama, data pagu akan otomatis terisi dan diperbarui.</p>
+          <h3 style="margin:0 0 4px;color:var(--navy)">Pembaruan Pagu Anggaran Desa</h3>
+          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Pilihan desa menyesuaikan kecamatan yang dipilih. Jika desa sudah terdaftar pada tahun tersebut, data pagu akan otomatis terisi.</p>
 
           <form id="formPagu">
             <div class="form-grid-3">
@@ -388,7 +388,7 @@ tbody tr:hover{background:#f1f7fc}
               </div>
               <div>
                 <label for="paguDesa">Desa</label>
-                <input id="paguDesa" list="listDesa" required placeholder="Pilih atau ketik Desa">
+                <input id="paguDesa" list="listDesa_pagu" required placeholder="Pilih atau ketik Desa sesuai Kecamatan">
               </div>
             </div>
 
@@ -450,11 +450,11 @@ tbody tr:hover{background:#f1f7fc}
         </section>
       </div>
 
-      <!-- SUB-MENU 2B: FORM INPUT PENCAIRAN DANA -->
+      <!-- SUB-MENU 2B: FORMULIR PENCAIRAN DANA DESA -->
       <div id="sub-pencairan" class="sub-view" style="display:none">
         <section class="panel" style="padding:22px;margin-bottom:22px">
           <h3 style="margin:0 0 4px;color:var(--navy)">Formulir Pencairan Dana Desa</h3>
-          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Catat tanggal pencairan, sumber dana, dan besaran nominal yang dicairkan.</p>
+          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Pilihan desa menyesuaikan kecamatan yang dipilih. Catat tanggal pencairan, sumber dana, dan besaran nominal yang dicairkan.</p>
 
           <form id="formPencairan">
             <div class="form-grid-3">
@@ -464,7 +464,7 @@ tbody tr:hover{background:#f1f7fc}
               </div>
               <div>
                 <label for="cairDesa">Desa</label>
-                <input id="cairDesa" list="listDesa" required placeholder="Pilih atau ketik Desa">
+                <input id="cairDesa" list="listDesa_cair" required placeholder="Pilih atau ketik Desa sesuai Kecamatan">
               </div>
               <div>
                 <label for="cairSumber">Sumber Dana</label>
@@ -541,8 +541,11 @@ tbody tr:hover{background:#f1f7fc}
     </div>
   </div>
 
+  <!-- Datalist Kecamatan & Datalist Desa per Form -->
   <datalist id="listKecamatan"></datalist>
-  <datalist id="listDesa"></datalist>
+  <datalist id="listDesa_reg"></datalist>
+  <datalist id="listDesa_pagu"></datalist>
+  <datalist id="listDesa_cair"></datalist>
 
   <div class="footer">Sumber: Data Live Google Sheets Dinas PMD Kab. Sikka · Klasifikasi Permendagri No. 20 Tahun 2018 · Angka dalam Rupiah (Rp)</div>
 </main>
@@ -559,7 +562,7 @@ tbody tr:hover{background:#f1f7fc}
 </div>
 
 <script>
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZ6cMFo6HwvnvlJEwalJwkZYb142Pll81B3FtJsfKMgqG7rMFsy4HFYA-rIf9jz9M/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVgauHo4TFKCCNj1jOmQWYBioeLNgTfi9vGV_dAjXPRtfh-uQqvSdfioJX9hxZagx6nQ/exec";
 
 const FUND_KEYS = [
   'DDS', 'SILPA_DDS',
@@ -642,7 +645,7 @@ async function fetchData() {
 
     initFilterKecamatan();
     syncDesa();
-    updateDatalists();
+    updateAllDatalists();
     renderDashboard();
     renderLogTable();
     updateSisaInfoBanner();
@@ -672,11 +675,40 @@ function syncDesa() {
   if (list.includes(old)) $('desa').value = old;
 }
 
-function updateDatalists() {
+// Sinkronisasi pilihan desa berdasarkan nama kecamatan untuk Daftar Bendahara, Pagu, dan Pencairan
+function populateDesaDatalist(datalistId, kecInputValue) {
+  const kNorm = String(kecInputValue || '').trim().toLowerCase();
+  const filtered = DATA.filter(x => !kNorm || x.kecamatan.toLowerCase() === kNorm);
+  const desas = unique(filtered.map(x => x.desa));
+  $(datalistId).innerHTML = desas.map(d => `<option value="${esc(d)}">`).join('');
+}
+
+function updateAllDatalists() {
   const kecs = unique(DATA.map(x => x.kecamatan));
-  const desas = unique(DATA.map(x => x.desa));
   $('listKecamatan').innerHTML = kecs.map(k => `<option value="${esc(k)}">`).join('');
-  $('listDesa').innerHTML = desas.map(d => `<option value="${esc(d)}">`).join('');
+  populateDesaDatalist('listDesa_reg', $('regKec').value);
+  populateDesaDatalist('listDesa_pagu', $('paguKec').value);
+  populateDesaDatalist('listDesa_cair', $('cairKec').value);
+}
+
+// Listener perubahan kecamatan -> perbarui pilihan desa & bersihkan desa jika tidak cocok kecamatan
+function bindCascadingKecDesa(kecId, desaId, datalistId, onAfterSync) {
+  const handleKecChange = () => {
+    populateDesaDatalist(datalistId, $(kecId).value);
+    const kNorm = $(kecId).value.trim().toLowerCase();
+    const dVal = $(desaId).value.trim();
+    if (kNorm && dVal) {
+      const validDesa = DATA.some(
+        x => x.kecamatan.toLowerCase() === kNorm && x.desa.toLowerCase() === dVal.toLowerCase()
+      );
+      if (!validDesa) {
+        $(desaId).value = '';
+      }
+    }
+    if (typeof onAfterSync === 'function') onAfterSync();
+  };
+  $(kecId).addEventListener('input', handleKecChange);
+  $(kecId).addEventListener('change', handleKecChange);
 }
 
 function rowsNow() {
@@ -969,6 +1001,8 @@ function applyLoggedInUI() {
     if (u.kecamatan) {
       $('cairKec').value = u.kecamatan; $('cairKec').disabled = true;
       $('paguKec').value = u.kecamatan; $('paguKec').disabled = true;
+      populateDesaDatalist('listDesa_cair', u.kecamatan);
+      populateDesaDatalist('listDesa_pagu', u.kecamatan);
     }
     if (u.desa) {
       $('cairDesa').value = u.desa; $('cairDesa').disabled = true;
@@ -1042,6 +1076,7 @@ $('registerForm').addEventListener('submit', async e => {
 
     alert(json.message);
     $('registerForm').reset();
+    populateDesaDatalist('listDesa_reg', '');
     $('loginUser').value = username;
     document.querySelector('.auth-switch-btn[data-authmode="login"]').click();
   } catch (err) {
@@ -1075,7 +1110,7 @@ function autofillExistingPagu() {
   updateTotalPaguPreview();
 }
 
-$('paguKec').addEventListener('change', autofillExistingPagu);
+$('paguDesa').addEventListener('input', autofillExistingPagu);
 $('paguDesa').addEventListener('change', autofillExistingPagu);
 
 $('formPagu').addEventListener('submit', async e => {
@@ -1127,9 +1162,14 @@ function updateSisaInfoBanner() {
   $('infoSisaSumber').style.color = bal.sisa < 0 ? 'var(--red)' : 'var(--teal)';
 }
 
-$('cairKec').addEventListener('input', updateSisaInfoBanner);
 $('cairDesa').addEventListener('input', updateSisaInfoBanner);
+$('cairDesa').addEventListener('change', updateSisaInfoBanner);
 $('cairSumber').addEventListener('change', updateSisaInfoBanner);
+
+// Pasang relasi berjenjang Kecamatan -> Desa pada ketiga form
+bindCascadingKecDesa('regKec', 'regDesa', 'listDesa_reg');
+bindCascadingKecDesa('paguKec', 'paguDesa', 'listDesa_pagu', autofillExistingPagu);
+bindCascadingKecDesa('cairKec', 'cairDesa', 'listDesa_cair', updateSisaInfoBanner);
 
 $('formPencairan').addEventListener('submit', async e => {
   e.preventDefault();
