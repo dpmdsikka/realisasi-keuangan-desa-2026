@@ -19,20 +19,20 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.45}
-header{background:linear-gradient(115deg,#12283f,#20577c);color:white;padding:30px clamp(18px,4vw,58px) 0;position:relative;overflow:hidden}
+header{background:linear-gradient(115deg,#12283f,#20577c);color:white;padding:30px clamp(18px,4vw,58px) 28px;position:relative;overflow:hidden}
 header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:-80px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;pointer-events:none}
-.header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;position:relative;z-index:2}
 .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b7d1e5;font-weight:800}
 h1{font-size:clamp(24px,4vw,36px);margin:8px 0 6px;letter-spacing:-.8px}
 .subtitle{font-size:14px;color:#d3e1ec;max-width:760px}
 .asof{display:inline-flex;align-items:center;gap:6px;margin-top:15px;border:1px solid #ffffff40;border-radius:30px;padding:6px 13px;font-size:11px;color:#e3edf5;background:#ffffff0d}
 .pulse{width:7px;height:7px;border-radius:50%;background:#38d9a9;display:inline-block}
 
-/* Navigasi Tab Utama */
-.nav-tabs{display:flex;gap:8px;margin-top:24px;position:relative;z-index:2}
-.tab-btn{border:0;border-radius:11px 11px 0 0;padding:12px 20px;background:#ffffff1a;color:#dceaf5;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s}
-.tab-btn:hover{background:#ffffff2b;color:#fff}
-.tab-btn.active{background:var(--bg);color:var(--navy);font-weight:800}
+/* Tombol Menu Input Pagu di Pojok Kanan Atas */
+.top-right-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav-pill-btn{border:1px solid #ffffff45;border-radius:11px;padding:10px 16px;background:#ffffff1a;color:#fff;font-weight:800;font-size:12px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.nav-pill-btn:hover{background:#ffffff30}
+.nav-pill-btn.active{background:#fff;color:var(--navy);border-color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 
 main{max-width:1460px;margin:auto;padding:24px clamp(14px,3vw,38px) 48px}
 .view-section{display:none}
@@ -119,11 +119,17 @@ tbody tr:hover{background:#f1f7fc}
 .mini-card .m-val{font-size:13px;font-weight:800;color:var(--navy);margin-top:3px}
 .mini-card .m-sub{font-size:10px;color:var(--teal);margin-top:2px}
 
-/* Antarmuka 2: Login & Input Forms */
-.login-card{max-width:430px;margin:32px auto;padding:28px}
-.login-card h2{margin:0 0 6px;font-size:19px;color:var(--navy)}
-.login-card p{margin:0 0 20px;font-size:12px;color:var(--muted)}
-.form-group{margin-bottom:14px}
+/* Antarmuka 2: Auth (Login & Daftar Bendahara) + Input Forms */
+.auth-card{max-width:480px;margin:28px auto;padding:26px}
+.auth-switcher{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#eef3f8;padding:5px;border-radius:11px;margin-bottom:20px}
+.auth-switch-btn{padding:10px;border-radius:8px;background:transparent;color:var(--muted);font-weight:800;font-size:12px}
+.auth-switch-btn.active{background:white;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.auth-panel{display:none}
+.auth-panel.active{display:block}
+.auth-card h2{margin:0 0 6px;font-size:19px;color:var(--navy)}
+.auth-card p{margin:0 0 18px;font-size:12px;color:var(--muted)}
+.form-group{margin-bottom:13px}
+
 .user-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 20px;margin-bottom:20px;background:#eaf3fa;border:1px solid #cde0f0;border-radius:13px}
 .user-badge{font-size:12px;color:var(--navy)}
 .sub-tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
@@ -147,7 +153,7 @@ tbody tr:hover{background:#f1f7fc}
 @media print{
   body{background:white}
   header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .nav-tabs,.filters,.tableactions,button,#tab-input{display:none!important}
+  .top-right-actions,.filters,.tableactions,button,#tab-input{display:none!important}
   .panel{box-shadow:none;break-inside:avoid}
 }
 </style>
@@ -167,11 +173,13 @@ tbody tr:hover{background:#f1f7fc}
       <div class="subtitle">Progres Pagu & Realisasi DDS, ADD, BKK, BHP, PADes, DLL beserta SILPA Masing-Masing Sumber Dana</div>
       <div class="asof"><span class="pulse"></span><span id="lastUpdate">MENGHUBUNGKAN GOOGLE SHEETS...</span></div>
     </div>
+
+    <!-- Menu Input Pagu di Pojok Kanan Atas -->
+    <div class="top-right-actions">
+      <button class="nav-pill-btn active" data-tab="dashboard">📊 Dashboard</button>
+      <button class="nav-pill-btn" data-tab="input">🔐 Menu Input Pagu</button>
+    </div>
   </div>
-  <nav class="nav-tabs">
-    <button class="tab-btn active" data-tab="dashboard">📊 Dashboard Realisasi</button>
-    <button class="tab-btn" data-tab="input">🔐 Menu Input Pagu & Pencairan</button>
-  </nav>
 </header>
 
 <main>
@@ -294,23 +302,60 @@ tbody tr:hover{background:#f1f7fc}
     </section>
   </div>
 
-  <!-- ==================== ANTARMUKA 2: MENU INPUT PAGU & PENCAIRAN ==================== -->
+  <!-- ==================== ANTARMUKA 2: MENU INPUT PAGU (LOGIN & DAFTAR) ==================== -->
   <div id="tab-input" class="view-section">
-    <!-- Form Login SHA-256 -->
-    <div id="loginBox" class="panel login-card">
-      <h2>Login Operator / Bendahara</h2>
-      <p>Masukkan username dan password terdaftar untuk mengelola pagu dan input pencairan dana desa.</p>
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="loginUser">Username</label>
-          <input id="loginUser" required autocomplete="username" placeholder="Contoh: admin">
-        </div>
-        <div class="form-group">
-          <label for="loginPass">Password</label>
-          <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Masukkan password">
-        </div>
-        <button type="submit" class="btn-primary" style="width:100%;padding:12px">Masuk ke Panel Input</button>
-      </form>
+    <!-- Kotak Login & Daftar Bendahara (SHA-256) -->
+    <div id="loginBox" class="panel auth-card">
+      <div class="auth-switcher">
+        <button type="button" class="auth-switch-btn active" data-authmode="login">🔑 Login</button>
+        <button type="button" class="auth-switch-btn" data-authmode="register">📝 Daftar Bendahara</button>
+      </div>
+
+      <!-- Panel Login -->
+      <div id="auth-login" class="auth-panel active">
+        <h2>Login Operator / Bendahara</h2>
+        <p>Masuk menggunakan username dan password terdaftar (diverifikasi dengan hash SHA-256).</p>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginUser">Username</label>
+            <input id="loginUser" required autocomplete="username" placeholder="Masukkan username">
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Password</label>
+            <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Masukkan password">
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;padding:12px">Masuk ke Menu Input Pagu</button>
+        </form>
+      </div>
+
+      <!-- Panel Daftar Registrasi Bendahara -->
+      <div id="auth-register" class="auth-panel">
+        <h2>Registrasi Akun Bendahara Desa</h2>
+        <p>Daftarkan akun bendahara desa. Password otomatis dienkripsi SHA-256 sebelum disimpan.</p>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regNama">Nama Lengkap Bendahara</label>
+            <input id="regNama" required placeholder="Contoh: Maria Magdalena">
+          </div>
+          <div class="form-group">
+            <label for="regKec">Kecamatan</label>
+            <input id="regKec" list="listKecamatan" required placeholder="Pilih atau ketik Kecamatan">
+          </div>
+          <div class="form-group">
+            <label for="regDesa">Desa</label>
+            <input id="regDesa" list="listDesa" required placeholder="Pilih atau ketik Desa">
+          </div>
+          <div class="form-group">
+            <label for="regUser">Username</label>
+            <input id="regUser" required autocomplete="username" placeholder="Buat username unik">
+          </div>
+          <div class="form-group">
+            <label for="regPass">Password</label>
+            <input id="regPass" type="password" minlength="6" required autocomplete="new-password" placeholder="Minimal 6 karakter">
+          </div>
+          <button type="submit" class="btn-sync" style="width:100%;padding:12px">✅ Daftar Akun Bendahara</button>
+        </form>
+      </div>
     </div>
 
     <!-- Workspace Input Setelah Login -->
@@ -321,102 +366,12 @@ tbody tr:hover{background:#f1f7fc}
       </div>
 
       <div class="sub-tabs">
-        <button class="sub-tab-btn active" data-subtab="sub-pencairan">💸 Input Pencairan Dana</button>
-        <button class="sub-tab-btn" data-subtab="sub-pagu">📑 Input / Update Pagu Anggaran Desa</button>
-      </div>
-
-      <!-- SUB-MENU 2B: FORM INPUT PENCAIRAN DANA -->
-      <div id="sub-pencairan" class="sub-view">
-        <section class="panel" style="padding:22px;margin-bottom:22px">
-          <h3 style="margin:0 0 4px;color:var(--navy)">Formulir Pencairan Dana Desa</h3>
-          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Catat tanggal pencairan, sumber dana, dan besaran nominal yang dicairkan.</p>
-
-          <form id="formPencairan">
-            <div class="form-grid-3">
-              <div>
-                <label for="cairKec">Kecamatan</label>
-                <input id="cairKec" list="listKecamatan" required placeholder="Pilih atau ketik Kecamatan">
-              </div>
-              <div>
-                <label for="cairDesa">Desa</label>
-                <input id="cairDesa" list="listDesa" required placeholder="Pilih atau ketik Desa">
-              </div>
-              <div>
-                <label for="cairSumber">Sumber Dana</label>
-                <select id="cairSumber" required>
-                  <option value="DDS">DDS (Dana Desa Murni)</option>
-                  <option value="SILPA_DDS">SILPA DDS</option>
-                  <option value="ADD">ADD (Alokasi Dana Desa Murni)</option>
-                  <option value="SILPA_ADD">SILPA ADD</option>
-                  <option value="BKK">BKK (Bantuan Keuangan Kabupaten)</option>
-                  <option value="SILPA_BKK">SILPA BKK</option>
-                  <option value="BHP">BHP (Bagi Hasil Pajak & Retribusi)</option>
-                  <option value="SILPA_BHP">SILPA BHP</option>
-                  <option value="PADes">PADes (Pendapatan Asli Desa)</option>
-                  <option value="SILPA_PADes">SILPA PADes</option>
-                  <option value="DLL">DLL (Dana Lain-Lain)</option>
-                  <option value="SILPA_DLL">SILPA DLL</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="sisa-banner" id="sisaInfoBox">
-              <span><b>Pagu Sumber Dana:</b> <span id="infoPaguSumber">Rp 0</span></span>
-              <span><b>Sudah Dicairkan:</b> <span id="infoRealSumber">Rp 0</span></span>
-              <span><b>Sisa Pagu Tersedia:</b> <span id="infoSisaSumber" style="color:var(--teal);font-weight:800">Rp 0</span></span>
-            </div>
-
-            <div class="form-grid-3">
-              <div>
-                <label for="cairTanggal">Tanggal Pencairan</label>
-                <input id="cairTanggal" type="date" required>
-              </div>
-              <div>
-                <label for="cairNominal">Besaran Pencairan (Rp)</label>
-                <input id="cairNominal" class="rupiah-input" required placeholder="0">
-              </div>
-              <div>
-                <label for="cairTahap">Tahap / Keterangan / No. SP2D</label>
-                <input id="cairTahap" required placeholder="Contoh: Tahap I / SP2D No. 123">
-              </div>
-            </div>
-
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-              <div style="font-size:11px;color:var(--muted)">Penginput: <b id="operatorLabel">—</b></div>
-              <button type="submit" class="btn-sync" style="padding:12px 24px">💾 Simpan Transaksi Pencairan</button>
-            </div>
-          </form>
-        </section>
-
-        <!-- Log Riwayat Pencairan Terbaru -->
-        <section class="panel" style="overflow:hidden">
-          <div class="tabletop">
-            <h3>Riwayat Transaksi Pencairan Terbaru</h3>
-            <span class="note">Menampilkan 50 transaksi terakhir</span>
-          </div>
-          <div class="tablewrap" style="max-height:420px">
-            <table style="min-width:920px">
-              <thead>
-                <tr>
-                  <th>No.</th>
-                  <th>Tanggal Cair</th>
-                  <th>Kecamatan</th>
-                  <th>Desa</th>
-                  <th>Sumber Dana</th>
-                  <th>Besaran Pencairan</th>
-                  <th>Tahap / Keterangan</th>
-                  <th>Operator</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="logTbody"></tbody>
-            </table>
-          </div>
-        </section>
+        <button class="sub-tab-btn active" data-subtab="sub-pagu">📑 Input / Update Pagu Anggaran Desa</button>
+        <button class="sub-tab-btn" data-subtab="sub-pencairan">💸 Input Pencairan Dana</button>
       </div>
 
       <!-- SUB-MENU 2A: FORM INPUT / UPDATE PAGU DESA -->
-      <div id="sub-pagu" class="sub-view" style="display:none">
+      <div id="sub-pagu" class="sub-view">
         <section class="panel" style="padding:22px">
           <h3 style="margin:0 0 4px;color:var(--navy)">Input / Pembaruan Pagu Anggaran Desa</h3>
           <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Jika nama desa sudah terdaftar pada tahun anggaran yang sama, data pagu akan otomatis terisi dan diperbarui.</p>
@@ -494,6 +449,95 @@ tbody tr:hover{background:#f1f7fc}
           </form>
         </section>
       </div>
+
+      <!-- SUB-MENU 2B: FORM INPUT PENCAIRAN DANA -->
+      <div id="sub-pencairan" class="sub-view" style="display:none">
+        <section class="panel" style="padding:22px;margin-bottom:22px">
+          <h3 style="margin:0 0 4px;color:var(--navy)">Formulir Pencairan Dana Desa</h3>
+          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Catat tanggal pencairan, sumber dana, dan besaran nominal yang dicairkan.</p>
+
+          <form id="formPencairan">
+            <div class="form-grid-3">
+              <div>
+                <label for="cairKec">Kecamatan</label>
+                <input id="cairKec" list="listKecamatan" required placeholder="Pilih atau ketik Kecamatan">
+              </div>
+              <div>
+                <label for="cairDesa">Desa</label>
+                <input id="cairDesa" list="listDesa" required placeholder="Pilih atau ketik Desa">
+              </div>
+              <div>
+                <label for="cairSumber">Sumber Dana</label>
+                <select id="cairSumber" required>
+                  <option value="DDS">DDS (Dana Desa Murni)</option>
+                  <option value="SILPA_DDS">SILPA DDS</option>
+                  <option value="ADD">ADD (Alokasi Dana Desa Murni)</option>
+                  <option value="SILPA_ADD">SILPA ADD</option>
+                  <option value="BKK">BKK (Bantuan Keuangan Kabupaten)</option>
+                  <option value="SILPA_BKK">SILPA BKK</option>
+                  <option value="BHP">BHP (Bagi Hasil Pajak & Retribusi)</option>
+                  <option value="SILPA_BHP">SILPA BHP</option>
+                  <option value="PADes">PADes (Pendapatan Asli Desa)</option>
+                  <option value="SILPA_PADes">SILPA PADes</option>
+                  <option value="DLL">DLL (Dana Lain-Lain)</option>
+                  <option value="SILPA_DLL">SILPA DLL</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sisa-banner" id="sisaInfoBox">
+              <span><b>Pagu Sumber Dana:</b> <span id="infoPaguSumber">Rp 0</span></span>
+              <span><b>Sudah Dicairkan:</b> <span id="infoRealSumber">Rp 0</span></span>
+              <span><b>Sisa Pagu Tersedia:</b> <span id="infoSisaSumber" style="color:var(--teal);font-weight:800">Rp 0</span></span>
+            </div>
+
+            <div class="form-grid-3">
+              <div>
+                <label for="cairTanggal">Tanggal Pencairan</label>
+                <input id="cairTanggal" type="date" required>
+              </div>
+              <div>
+                <label for="cairNominal">Besaran Pencairan (Rp)</label>
+                <input id="cairNominal" class="rupiah-input" required placeholder="0">
+              </div>
+              <div>
+                <label for="cairTahap">Tahap / Keterangan / No. SP2D</label>
+                <input id="cairTahap" required placeholder="Contoh: Tahap I / SP2D No. 123">
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+              <div style="font-size:11px;color:var(--muted)">Penginput: <b id="operatorLabel">—</b></div>
+              <button type="submit" class="btn-sync" style="padding:12px 24px">💾 Simpan Transaksi Pencairan</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" style="overflow:hidden">
+          <div class="tabletop">
+            <h3>Riwayat Transaksi Pencairan Terbaru</h3>
+            <span class="note">Menampilkan 50 transaksi terakhir</span>
+          </div>
+          <div class="tablewrap" style="max-height:420px">
+            <table style="min-width:920px">
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Tanggal Cair</th>
+                  <th>Kecamatan</th>
+                  <th>Desa</th>
+                  <th>Sumber Dana</th>
+                  <th>Besaran Pencairan</th>
+                  <th>Tahap / Keterangan</th>
+                  <th>Operator</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="logTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 
@@ -515,8 +559,7 @@ tbody tr:hover{background:#f1f7fc}
 </div>
 
 <script>
-// URL GOOGLE APPS SCRIPT WEB APP
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZ6cMFo6HwvnvlJEwalJwkZYb142Pll81B3FtJsfKMgqG7rMFsy4HFYA-rIf9jz9M/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVgauHo4TFKCCNj1jOmQWYBioeLNgTfi9vGV_dAjXPRtfh-uQqvSdfioJX9hxZagx6nQ/exec";
 
 const FUND_KEYS = [
   'DDS', 'SILPA_DDS',
@@ -567,7 +610,6 @@ function hideLoader() {
   $('loader').style.display = 'none';
 }
 
-// ==================== SHA-256 WEB CRYPTO HELPER ====================
 async function sha256Hex(message) {
   const msgBuffer = new TextEncoder().encode(message);
   const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
@@ -575,7 +617,6 @@ async function sha256Hex(message) {
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-// ==================== FORMAT INPUT RUPIAH ====================
 function parseRupiah(str) {
   return Number(String(str || '').replace(/[^0-9]/g, '')) || 0;
 }
@@ -589,7 +630,6 @@ function bindRupiahInputs() {
   });
 }
 
-// ==================== FETCH & RENDER DASHBOARD ====================
 async function fetchData() {
   showLoader('Memuat data realisasi keuangan terbaru...');
   try {
@@ -682,7 +722,6 @@ function renderDashboard() {
     ? `Desa ${$('desa').value} · Kec. ${$('kec').value}`
     : ($('kec').value ? `Kecamatan ${$('kec').value}` : 'Seluruh Kecamatan dan Desa');
 
-  // Hitung agregat per 6 kelompok sumber dana sesuai mode (ALL / MURNI / SILPA)
   const sources = ['DDS', 'ADD', 'BKK', 'BHP', 'PADes', 'DLL'];
   const srcStats = sources.map(src => {
     let p = 0, r = 0;
@@ -698,7 +737,6 @@ function renderDashboard() {
     return { name: src, pagu: p, real: r };
   });
 
-  // Tambahan baris khusus Total SILPA
   let totPaguSilpa = 0, totRealSilpa = 0;
   rows.forEach(item => {
     totPaguSilpa += (item.totalPaguSilpa || 0);
@@ -707,7 +745,6 @@ function renderDashboard() {
 
   const chartItems = [...srcStats, { name: 'Total SILPA', pagu: totPaguSilpa, real: totRealSilpa }];
 
-  // Grafik 1: Perbandingan Pagu & Realisasi
   $('fundChart').innerHTML = chartItems.map(s => {
     const pVal = pct(s.real, s.pagu);
     return `
@@ -723,7 +760,6 @@ function renderDashboard() {
     `;
   }).join('');
 
-  // Grafik 2: Persentase Penyerapan
   $('percentChart').innerHTML = chartItems.map(s => {
     const pVal = pct(s.real, s.pagu);
     return `
@@ -737,7 +773,6 @@ function renderDashboard() {
     `;
   }).join('');
 
-  // Grafik 3: Rekapitulasi per Kecamatan
   const kecMap = {};
   rows.forEach(r => {
     if (!kecMap[r.kecamatan]) kecMap[r.kecamatan] = { pagu: 0, real: 0 };
@@ -760,7 +795,6 @@ function renderDashboard() {
     `;
   }).join('') : '<div class="empty">Tidak ada data untuk filter ini.</div>';
 
-  // Tabel Rincian Desa
   $('count').textContent = `${n} desa ditampilkan · Klik baris desa untuk rincian riwayat pencairan`;
   const sorted = rows.slice().sort((a, b) => a.kecamatan.localeCompare(b.kecamatan, 'id') || a.desa.localeCompare(b.desa, 'id'));
 
@@ -795,7 +829,6 @@ function renderDashboard() {
   }).join('') : '<tr><td colspan="21" class="empty">Tidak ada data sesuai filter aktif.</td></tr>';
 }
 
-// ==================== MODAL DETAIL RIWAYAT DESA ====================
 function openDesaDetail(kec, desa) {
   const row = DATA.find(x => x.kecamatan === kec && x.desa === desa);
   if (!row) return;
@@ -854,7 +887,6 @@ function openDesaDetail(kec, desa) {
 $('closeModal').addEventListener('click', () => $('detailModal').classList.remove('open'));
 $('detailModal').addEventListener('click', e => { if (e.target === $('detailModal')) $('detailModal').classList.remove('open'); });
 
-// ==================== EKSPOR CSV ====================
 $('csv').addEventListener('click', () => {
   const rows = rowsNow();
   if (!rows.length) return alert('Tidak ada data untuk diunduh.');
@@ -893,7 +925,16 @@ $('csv').addEventListener('click', () => {
   a.click();
 });
 
-// ==================== AUTENTIKASI SHA-256 & SESI ====================
+// Switch Login / Daftar Bendahara
+document.querySelectorAll('.auth-switch-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.auth-switch-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('auth-' + btn.dataset.authmode).classList.add('active');
+  });
+});
+
 function checkSavedSession() {
   const saved = sessionStorage.getItem('keudes_sikka_auth');
   if (saved) {
@@ -924,7 +965,6 @@ function applyLoggedInUI() {
   $('userInfoText').innerHTML = `👤 <b>${esc(u.namaLengkap)}</b> (${esc(u.role.toUpperCase())}) · <span>${esc(wilayah)}</span>`;
   $('operatorLabel').textContent = `${u.namaLengkap} (${u.username})`;
 
-  // Kunci input wilayah jika bendahara desa terikat kecamatan/desa tertentu
   if (u.role === 'bendahara_desa') {
     if (u.kecamatan) {
       $('cairKec').value = u.kecamatan; $('cairKec').disabled = true;
@@ -975,13 +1015,48 @@ $('loginForm').addEventListener('submit', async e => {
   }
 });
 
+$('registerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const namaLengkap = $('regNama').value.trim();
+  const kecamatan = $('regKec').value.trim();
+  const desa = $('regDesa').value.trim();
+  const username = $('regUser').value.trim();
+  const password = $('regPass').value;
+
+  showLoader('Mendaftarkan akun bendahara (enkripsi SHA-256)...');
+  try {
+    const passwordHash = await sha256Hex(password);
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'register',
+        namaLengkap,
+        kecamatan,
+        desa,
+        username,
+        passwordHash
+      })
+    });
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message || 'Registrasi gagal.');
+
+    alert(json.message);
+    $('registerForm').reset();
+    $('loginUser').value = username;
+    document.querySelector('.auth-switch-btn[data-authmode="login"]').click();
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    hideLoader();
+  }
+});
+
 $('logoutBtn').addEventListener('click', () => {
   CURRENT_AUTH = null;
   sessionStorage.removeItem('keudes_sikka_auth');
   applyLoggedInUI();
 });
 
-// ==================== LOGIKA FORM INPUT PAGU & PENCAIRAN ====================
 function updateTotalPaguPreview() {
   let sum = 0;
   FUND_KEYS.forEach(k => { sum += parseRupiah($('in_' + k).value); });
@@ -1034,7 +1109,6 @@ $('formPagu').addEventListener('submit', async e => {
   }
 });
 
-// Info Sisa Pagu Real-Time saat mengisi form pencairan
 function getCurrentSumberBalance() {
   const k = $('cairKec').value.trim().toLowerCase();
   const d = $('cairDesa').value.trim().toLowerCase();
@@ -1147,10 +1221,9 @@ async function deleteLog(idTrx) {
   }
 }
 
-// ==================== NAVIGASI TAB & EVENT LISTENERS ====================
-document.querySelectorAll('.tab-btn').forEach(btn => {
+document.querySelectorAll('.nav-pill-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
     btn.classList.add('active');
     $('tab-' + btn.dataset.tab).classList.add('active');
@@ -1180,14 +1253,12 @@ $('reset').addEventListener('click', () => {
 });
 $('sync').addEventListener('click', fetchData);
 
-// Set default tanggal cair ke hari ini
 $('cairTanggal').valueAsDate = new Date();
 
-// Inisialisasi
 bindRupiahInputs();
 checkSavedSession();
 fetchData();
-setInterval(fetchData, 300000); // Auto-refresh setiap 5 menit
+setInterval(fetchData, 300000);
 </script>
 </body>
 </html>
