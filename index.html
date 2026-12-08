@@ -3,315 +3,1191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard Realisasi Dana Desa | Kabupaten Sikka</title>
+<title>Dashboard Realisasi Keuangan Desa | Kabupaten Sikka</title>
 <style>
-:root{--navy:#142b43;--blue:#28618b;--teal:#16877c;--gold:#d99b32;--red:#c65c55;--ink:#25384a;--muted:#718196;--line:#e5ebf1;--bg:#f2f5f8;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(115deg,#12283f,#20577c);color:white;padding:32px clamp(18px,4vw,58px) 37px;position:relative;overflow:hidden}
-header:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;right:-80px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;pointer-events:none}
-.header-inner{max-width:1450px;margin:auto;display:flex;align-items:center;gap:22px;position:relative;z-index:1}
-.logo-sikka{width:76px;height:auto;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.3));flex-shrink:0}
+:root{
+  --navy:#142b43;
+  --blue:#28618b;
+  --teal:#16877c;
+  --gold:#d99b32;
+  --red:#c65c55;
+  --ink:#25384a;
+  --muted:#718196;
+  --line:#e5ebf1;
+  --bg:#f2f5f8;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.45}
+header{background:linear-gradient(115deg,#12283f,#20577c);color:white;padding:30px clamp(18px,4vw,58px) 0;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff20;border-radius:50%;right:-80px;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;pointer-events:none}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px}
 .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b7d1e5;font-weight:800}
-h1{font-size:clamp(24px,4vw,38px);margin:8px 0 7px;letter-spacing:-.8px}
-.subtitle{font-size:14px;color:#d3e1ec}
-.asof{display:inline-block;margin-top:15px;border:1px solid #ffffff40;border-radius:30px;padding:7px 12px;font-size:11px;color:#e3edf5}
-main{max-width:1450px;margin:auto;padding:23px clamp(14px,3vw,38px) 42px}
-.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #19324b09}
-.filters{display:grid;grid-template-columns:1.2fr 1.2fr 1.4fr auto auto;gap:13px;padding:17px 18px;align-items:end}
-label{display:block;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#718196;margin:0 0 7px}
-select,input{width:100%;border:1px solid #d8e1ea;border-radius:9px;padding:11px 12px;font-size:13px;background:white;color:#24384b;outline:none}
+h1{font-size:clamp(24px,4vw,36px);margin:8px 0 6px;letter-spacing:-.8px}
+.subtitle{font-size:14px;color:#d3e1ec;max-width:760px}
+.asof{display:inline-flex;align-items:center;gap:6px;margin-top:15px;border:1px solid #ffffff40;border-radius:30px;padding:6px 13px;font-size:11px;color:#e3edf5;background:#ffffff0d}
+.pulse{width:7px;height:7px;border-radius:50%;background:#38d9a9;display:inline-block}
+
+/* Navigasi Tab Utama */
+.nav-tabs{display:flex;gap:8px;margin-top:24px;position:relative;z-index:2}
+.tab-btn{border:0;border-radius:11px 11px 0 0;padding:12px 20px;background:#ffffff1a;color:#dceaf5;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s}
+.tab-btn:hover{background:#ffffff2b;color:#fff}
+.tab-btn.active{background:var(--bg);color:var(--navy);font-weight:800}
+
+main{max-width:1460px;margin:auto;padding:24px clamp(14px,3vw,38px) 48px}
+.view-section{display:none}
+.view-section.active{display:block}
+
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #19324b09}
+.filters{display:grid;grid-template-columns:1.1fr 1.1fr 1.1fr 1.3fr auto auto;gap:12px;padding:17px 18px;align-items:end}
+label{display:block;font-size:10px;font-weight:800;letter-spacing:.75px;text-transform:uppercase;color:#718196;margin:0 0 6px}
+select,input{width:100%;border:1px solid #d8e1ea;border-radius:9px;padding:10px 12px;font-size:13px;background:white;color:#24384b;outline:none;font-family:inherit}
 select:focus,input:focus{border-color:#4386b8;box-shadow:0 0 0 3px #4386b81a}
-button{border:0;border-radius:9px;padding:11px 15px;background:#eaf1f7;color:#244a6b;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.2s}
+select:disabled,input:disabled{background:#f4f7fa;color:#7d8c9d;cursor:not-allowed}
+
+button{border:0;border-radius:9px;padding:10px 15px;background:#eaf1f7;color:#244a6b;font-weight:800;font-size:12px;cursor:pointer;transition:all .2s;font-family:inherit}
 button:hover{background:#dce9f4}
-button.btn-sync{background:#16877c;color:white}button.btn-sync:hover{background:#116860}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 2px 13px}.heading h2{font-size:17px;margin:0;color:#1b3047}.note{font-size:11px;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.kpi{padding:17px 18px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-18px;top:-25px;background:#edf3f8}
-.kpi .klabel{font-size:10px;color:#718196;text-transform:uppercase;letter-spacing:.7px;font-weight:800}.kpi strong{display:block;font-size:clamp(20px,2.5vw,29px);margin:9px 0 3px;color:#19334d;letter-spacing:-.5px}.kpi small{color:#8492a3;font-size:11px}.kpi.teal strong{color:var(--teal)}.kpi.blue strong{color:var(--blue)}.kpi.gold strong{color:#a97519}
-.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chart{padding:19px 20px}.chart h3{font-size:14px;margin:0 0 5px}.chart .desc{font-size:11px;color:var(--muted);margin-bottom:17px}
-.barrow{display:grid;grid-template-columns:minmax(110px,150px) 1fr minmax(40px,auto);gap:10px;align-items:center;margin:14px 0;font-size:11px}.track{height:13px;background:#edf1f5;border-radius:20px;overflow:hidden;display:flex}.seg{height:100%}.val{text-align:right;font-weight:800;color:#526579;white-space:nowrap}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:17px;color:#65768a;font-size:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.progress-list{display:grid;gap:14px}.progress-item .phead{display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;gap:10px}.progress-item .phead b{color:#29465e}.progress-item .phead span{color:#687c8f;font-weight:700}.progress{height:10px;background:#edf1f5;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#28618b,#168b83)}
-.tabletop{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}.tabletop h3{font-size:14px;margin:0}.tableactions{display:flex;gap:8px;align-items:center}.tableactions input{max-width:230px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1120px}th,td{padding:11px 12px;text-align:right;border-bottom:1px solid #edf1f5;font-size:11px;white-space:nowrap}th{background:#f8fafc;color:#65768a;text-transform:uppercase;font-size:9px;letter-spacing:.55px;position:sticky;top:0}th:nth-child(2),th:nth-child(3),td:nth-child(2),td:nth-child(3){text-align:left}tbody tr:hover{background:#f8fbfd}td:first-child,th:first-child{text-align:center}.pct{font-weight:800;color:#176e67}.empty{text-align:center;padding:28px;color:#8190a1}.footer{text-align:center;font-size:10px;color:#8795a5;margin-top:20px}
-.loading-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,0.85);display:flex;justify-content:center;align-items:center;z-index:9999;font-weight:bold;color:var(--navy)}
-@media(max-width:900px){.filters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.twocol{grid-template-columns:1fr}}
-@media(max-width:520px){.header-inner{flex-direction:column;align-items:flex-start;gap:14px}.logo-sikka{width:62px}.filters{grid-template-columns:1fr}.tabletop{align-items:flex-start;flex-direction:column}.tableactions{width:100%}.tableactions input{max-width:none}.heading{align-items:flex-start;flex-direction:column}}
-@media print{body{background:white}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}.filters,.tableactions,button{display:none!important}.panel{box-shadow:none;break-inside:avoid}}
+button.btn-sync{background:var(--teal);color:white}
+button.btn-sync:hover{background:#116860}
+button.btn-primary{background:var(--blue);color:white}
+button.btn-primary:hover{background:#1e4d70}
+button.btn-danger{background:#fbeae9;color:var(--red);padding:6px 10px;font-size:11px}
+button.btn-danger:hover{background:#f6d4d2}
+
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 2px 13px}
+.heading h2{font-size:17px;margin:0;color:#1b3047}
+.note{font-size:11px;color:var(--muted)}
+
+/* KPI Cards */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.kpi{padding:18px 20px;position:relative;overflow:hidden}
+.kpi:after{content:"";position:absolute;width:74px;height:74px;border-radius:50%;right:-18px;top:-25px;background:#edf3f8}
+.kpi .klabel{font-size:10px;color:#718196;text-transform:uppercase;letter-spacing:.7px;font-weight:800}
+.kpi strong{display:block;font-size:clamp(20px,2.4vw,28px);margin:8px 0 4px;color:#19334d;letter-spacing:-.5px}
+.kpi small{color:#8492a3;font-size:11px;display:block}
+.kpi.teal strong{color:var(--teal)}
+.kpi.blue strong{color:var(--blue)}
+.kpi.gold strong{color:#a97519}
+
+/* Charts */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart{padding:20px 22px}
+.chart h3{font-size:14px;margin:0 0 4px;color:var(--navy)}
+.chart .desc{font-size:11px;color:var(--muted);margin-bottom:16px}
+.barrow{display:grid;grid-template-columns:minmax(105px,145px) 1fr minmax(46px,auto);gap:10px;align-items:center;margin:10px 0 3px;font-size:11px}
+.track{height:12px;background:#edf1f5;border-radius:20px;overflow:hidden;display:flex;position:relative}
+.seg{height:100%;transition:width .4s ease}
+.val{text-align:right;font-weight:800;color:#3b5268;white-space:nowrap}
+.sub-bar-info{font-size:10px;color:#738398;margin:0 0 11px 0;padding-left:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;color:#65768a;font-size:11px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+
+.progress-list{display:grid;gap:13px}
+.progress-item .phead{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;gap:10px}
+.progress-item .phead b{color:#29465e}
+.progress-item .phead span{color:#52697e;font-weight:700}
+.progress{height:10px;background:#edf1f5;border-radius:20px;overflow:hidden}
+.progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#28618b,#168b83);transition:width .4s ease}
+
+/* Table */
+.tabletop{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.tabletop h3{font-size:14px;margin:0;color:var(--navy)}
+.tableactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tablewrap{overflow:auto;max-height:620px}
+table{border-collapse:collapse;width:100%;min-width:1360px}
+th,td{padding:10px 11px;text-align:right;border-bottom:1px solid #edf1f5;font-size:11px;white-space:nowrap}
+th{background:#f8fafc;color:#5a6c80;text-transform:uppercase;font-size:9.5px;letter-spacing:.5px;position:sticky;top:0;z-index:1;border-bottom:1px solid #dce4ec}
+th:nth-child(2),th:nth-child(3),td:nth-child(2),td:nth-child(3){text-align:left}
+td:first-child,th:first-child{text-align:center}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:#f1f7fc}
+.desa-link{color:var(--blue);font-weight:800;text-decoration:underline dotted}
+.pct{font-weight:800;color:#176e67}
+.empty{text-align:center;padding:28px;color:#8190a1}
+
+/* Modal Detail Riwayat Desa */
+.modal-backdrop{position:fixed;inset:0;background:rgba(16,33,52,0.55);display:none;justify-content:center;align-items:center;z-index:1000;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-box{background:white;border-radius:16px;max-width:860px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.22);overflow:hidden}
+.modal-head{padding:18px 22px;background:var(--navy);color:white;display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{margin:0;font-size:16px}
+.modal-close{background:#ffffff22;color:white;border:0;border-radius:8px;padding:6px 11px;font-weight:800;cursor:pointer}
+.modal-body{padding:20px 22px;overflow:auto}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:18px}
+.mini-card{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mini-card .m-title{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.mini-card .m-val{font-size:13px;font-weight:800;color:var(--navy);margin-top:3px}
+.mini-card .m-sub{font-size:10px;color:var(--teal);margin-top:2px}
+
+/* Antarmuka 2: Login & Input Forms */
+.login-card{max-width:430px;margin:32px auto;padding:28px}
+.login-card h2{margin:0 0 6px;font-size:19px;color:var(--navy)}
+.login-card p{margin:0 0 20px;font-size:12px;color:var(--muted)}
+.form-group{margin-bottom:14px}
+.user-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 20px;margin-bottom:20px;background:#eaf3fa;border:1px solid #cde0f0;border-radius:13px}
+.user-badge{font-size:12px;color:var(--navy)}
+.sub-tabs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.sub-tab-btn{padding:10px 16px;border-radius:9px;background:white;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:12px}
+.sub-tab-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
+
+.form-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.fund-input-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.fund-pair-box{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fafcfe}
+.fund-pair-box h4{margin:0 0 10px;font-size:13px;color:var(--blue);border-bottom:1px solid #e7eef5;padding-bottom:6px}
+.pair-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sisa-banner{background:#f0f9f8;border:1px solid #bce3df;border-radius:10px;padding:12px 15px;margin-bottom:16px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.loading-overlay{position:fixed;inset:0;background:rgba(255,255,255,0.88);display:none;flex-direction:column;gap:10px;justify-content:center;align-items:center;z-index:9999;font-weight:800;color:var(--navy);font-size:14px}
+.spinner{width:34px;height:34px;border:4px solid #dce6f0;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.footer{text-align:center;font-size:11px;color:#8795a5;margin-top:26px}
+
+@media(max-width:1050px){.filters{grid-template-columns:1fr 1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.twocol{grid-template-columns:1fr}}
+@media(max-width:680px){.filters,.form-grid-3,.fund-input-grid,.pair-fields{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}}
+@media print{
+  body{background:white}
+  header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .nav-tabs,.filters,.tableactions,button,#tab-input{display:none!important}
+  .panel{box-shadow:none;break-inside:avoid}
+}
 </style>
 </head>
 <body>
 
-<div id="loader" class="loading-overlay">Memuat data realisasi keuangan terbaru...</div>
+<div id="loader" class="loading-overlay">
+  <div class="spinner"></div>
+  <div id="loaderText">Memuat data realisasi keuangan terbaru...</div>
+</div>
 
 <header>
-  <div class="header-inner">
-    <img src="https://bapelitbang.sikkakab.go.id/profilsikka/23529sikka_baru_PNG_500px.png"
-         alt="Logo Kabupaten Sikka"
-         class="logo-sikka"
-         onerror="this.style.display='none'">
+  <div class="header-top">
     <div>
-      <div class="eyebrow">Monitoring Keuangan Desa · Kabupaten Sikka</div>
-      <h1>Realisasi Dana Desa</h1>
-      <div class="subtitle">Dashboard progres pencairan Alokasi Dana Desa (ADD), Dana Desa (DDS), dan dana lainnya</div>
-      <div class="asof" id="lastUpdate">REAL-TIME GOOGLE SHEETS</div>
+      <div class="eyebrow">Monitoring & Tata Kelola Keuangan Desa · Kabupaten Sikka</div>
+      <h1>Dashboard Realisasi Keuangan Desa</h1>
+      <div class="subtitle">Progres Pagu & Realisasi DDS, ADD, BKK, BHP, PADes, DLL beserta SILPA Masing-Masing Sumber Dana</div>
+      <div class="asof"><span class="pulse"></span><span id="lastUpdate">MENGHUBUNGKAN GOOGLE SHEETS...</span></div>
     </div>
   </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="dashboard">📊 Dashboard Realisasi</button>
+    <button class="tab-btn" data-tab="input">🔐 Menu Input Pagu & Pencairan</button>
+  </nav>
 </header>
 
 <main>
-<section class="panel filters">
-  <div><label for="kec">Kecamatan</label><select id="kec"><option value="">Semua Kecamatan</option></select></div>
-  <div><label for="desa">Desa</label><select id="desa"><option value="">Semua Desa</option></select></div>
-  <div><label for="search">Cari desa</label><input id="search" placeholder="Ketik nama desa..."></div>
-  <div><button id="reset">↺ Reset Filter</button></div>
-  <div><button id="sync" class="btn-sync">🔄 Sync Data</button></div>
-</section>
+  <!-- ==================== ANTARMUKA 1: DASHBOARD REALISASI ==================== -->
+  <div id="tab-dashboard" class="view-section active">
+    <section class="panel filters">
+      <div>
+        <label for="kec">Kecamatan</label>
+        <select id="kec"><option value="">Semua Kecamatan</option></select>
+      </div>
+      <div>
+        <label for="desa">Desa</label>
+        <select id="desa"><option value="">Semua Desa</option></select>
+      </div>
+      <div>
+        <label for="kelompokDana">Kelompok Dana</label>
+        <select id="kelompokDana">
+          <option value="ALL">Semua Dana (Murni + SILPA)</option>
+          <option value="MURNI">Dana Murni Saja</option>
+          <option value="SILPA">Dana SILPA Saja</option>
+        </select>
+      </div>
+      <div>
+        <label for="search">Cari Desa</label>
+        <input id="search" placeholder="Ketik nama desa atau kecamatan...">
+      </div>
+      <div><button id="reset">↺ Reset</button></div>
+      <div><button id="sync" class="btn-sync">🔄 Sync Data</button></div>
+    </section>
 
-<div class="heading"><h2>Ikhtisar Realisasi</h2><span class="note" id="scope">Seluruh kecamatan dan desa</span></div>
-<section class="kpis">
-  <div class="panel kpi"><div class="klabel">Total Desa</div><strong id="nDesa">—</strong><small>Desa sesuai cakupan filter</small></div>
-  <div class="panel kpi blue"><div class="klabel">Total Pagu Dana</div><strong id="pagu">—</strong><small>Akumulasi total dana</small></div>
-  <div class="panel kpi teal"><div class="klabel">Total Realisasi</div><strong id="realisasi">—</strong><small id="realisasiSub">ADD + DDS + dana lainnya</small></div>
-  <div class="panel kpi gold"><div class="klabel">Rasio Realisasi</div><strong id="rasio">—</strong><small>Realisasi dibanding total pagu ADD + DDS</small></div>
-</section>
+    <div class="heading">
+      <h2>Ikhtisar Realisasi Keuangan</h2>
+      <span class="note" id="scope">Seluruh kecamatan dan desa</span>
+    </div>
+    <section class="kpis">
+      <div class="panel kpi">
+        <div class="klabel">Total Desa</div>
+        <strong id="nDesa">—</strong>
+        <small>Desa sesuai cakupan filter</small>
+      </div>
+      <div class="panel kpi blue">
+        <div class="klabel">Total Pagu Dana</div>
+        <strong id="pagu">—</strong>
+        <small id="paguSub">Akumulasi pagu terpilih</small>
+      </div>
+      <div class="panel kpi teal">
+        <div class="klabel">Total Realisasi Pencairan</div>
+        <strong id="realisasi">—</strong>
+        <small id="realisasiSub">Akumulasi dana cair</small>
+      </div>
+      <div class="panel kpi gold">
+        <div class="klabel">Rasio Realisasi</div>
+        <strong id="rasio">—</strong>
+        <small id="sisaSub">Sisa pagu belum dicairkan</small>
+      </div>
+    </section>
 
-<div class="heading"><h2>Analisis Penyerapan</h2><span class="note">Nilai dan persentase dihitung dari data terpilih</span></div>
-<section class="twocol">
-  <div class="panel chart"><h3>Perbandingan Pagu dan Realisasi</h3><div class="desc">ADD dan DDS dalam cakupan filter aktif</div><div id="fundChart"></div><div class="legend"><span><i class="dot" style="background:#28618b"></i>Pagu</span><span><i class="dot" style="background:#168b83"></i>Realisasi</span></div></div>
-  <div class="panel chart"><h3>Persentase Penyerapan</h3><div class="desc">Rasio realisasi agregat terhadap pagu masing-masing sumber dana</div><div id="percentChart" class="progress-list"></div></div>
-</section>
+    <div class="heading">
+      <h2>Analisis Penyerapan per Sumber Dana</h2>
+      <span class="note">Mencakup DDS, ADD, BKK, BHP, PADes, DLL, dan Total SILPA</span>
+    </div>
+    <section class="twocol">
+      <div class="panel chart">
+        <h3>Perbandingan Pagu dan Realisasi</h3>
+        <div class="desc">Rasio pencairan terhadap pagu per sumber dana dalam filter aktif</div>
+        <div id="fundChart"></div>
+        <div class="legend">
+          <span><i class="dot" style="background:#28618b"></i>Pagu Anggaran</span>
+          <span><i class="dot" style="background:#168b83"></i>Realisasi Pencairan</span>
+        </div>
+      </div>
+      <div class="panel chart">
+        <h3>Persentase Penyerapan</h3>
+        <div class="desc">Tingkat penyerapan masing-masing sumber dana & rincian SILPA</div>
+        <div id="percentChart" class="progress-list"></div>
+      </div>
+    </section>
 
-<div class="heading"><h2>Rekapitulasi per Kecamatan</h2><span class="note">Total realisasi dan tingkat penyerapan ADD + DDS</span></div>
-<section class="panel chart"><div id="kecChart"></div></section>
+    <div class="heading">
+      <h2>Rekapitulasi Penyerapan per Kecamatan</h2>
+      <span class="note">Perbandingan kinerja pencairan antar-kecamatan</span>
+    </div>
+    <section class="panel chart"><div id="kecChart"></div></section>
 
-<div class="heading"><h2>Rincian Realisasi per Desa</h2><span class="note" id="count">—</span></div>
-<section class="panel" style="overflow:hidden">
-  <div class="tabletop">
-    <h3>Data Keuangan Desa</h3>
-    <div class="tableactions">
-      <button id="csv">Unduh CSV</button>
-      <button onclick="window.print()">Cetak / PDF</button>
+    <div class="heading">
+      <h2>Rincian Realisasi per Desa</h2>
+      <span class="note" id="count">Klik nama desa untuk melihat riwayat tanggal pencairan</span>
+    </div>
+    <section class="panel" style="overflow:hidden">
+      <div class="tabletop">
+        <h3>Data Keuangan Desa (Klik Baris Desa untuk Detail Riwayat Pencairan)</h3>
+        <div class="tableactions">
+          <button id="csv">📥 Unduh CSV</button>
+          <button onclick="window.print()">🖨️ Cetak / PDF</button>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Kecamatan</th>
+              <th>Desa</th>
+              <th>Total Pagu</th>
+              <th>Pagu DDS</th><th>Real. DDS</th>
+              <th>Pagu ADD</th><th>Real. ADD</th>
+              <th>Pagu BKK</th><th>Real. BKK</th>
+              <th>Pagu BHP</th><th>Real. BHP</th>
+              <th>Pagu PADes</th><th>Real. PADes</th>
+              <th>Pagu DLL</th><th>Real. DLL</th>
+              <th>Pagu SILPA</th><th>Real. SILPA</th>
+              <th>Total Realisasi</th>
+              <th>Sisa Pagu</th>
+              <th>% Serapan</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ANTARMUKA 2: MENU INPUT PAGU & PENCAIRAN ==================== -->
+  <div id="tab-input" class="view-section">
+    <!-- Form Login SHA-256 -->
+    <div id="loginBox" class="panel login-card">
+      <h2>Login Operator / Bendahara</h2>
+      <p>Masukkan username dan password terdaftar untuk mengelola pagu dan input pencairan dana desa.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" required autocomplete="username" placeholder="Contoh: admin">
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" required autocomplete="current-password" placeholder="Masukkan password">
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:12px">Masuk ke Panel Input</button>
+      </form>
+    </div>
+
+    <!-- Workspace Input Setelah Login -->
+    <div id="inputWorkspace" style="display:none">
+      <div class="user-bar">
+        <div class="user-badge" id="userInfoText"></div>
+        <button id="logoutBtn" class="btn-danger">Keluar (Logout)</button>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" data-subtab="sub-pencairan">💸 Input Pencairan Dana</button>
+        <button class="sub-tab-btn" data-subtab="sub-pagu">📑 Input / Update Pagu Anggaran Desa</button>
+      </div>
+
+      <!-- SUB-MENU 2B: FORM INPUT PENCAIRAN DANA -->
+      <div id="sub-pencairan" class="sub-view">
+        <section class="panel" style="padding:22px;margin-bottom:22px">
+          <h3 style="margin:0 0 4px;color:var(--navy)">Formulir Pencairan Dana Desa</h3>
+          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Catat tanggal pencairan, sumber dana, dan besaran nominal yang dicairkan.</p>
+
+          <form id="formPencairan">
+            <div class="form-grid-3">
+              <div>
+                <label for="cairKec">Kecamatan</label>
+                <input id="cairKec" list="listKecamatan" required placeholder="Pilih atau ketik Kecamatan">
+              </div>
+              <div>
+                <label for="cairDesa">Desa</label>
+                <input id="cairDesa" list="listDesa" required placeholder="Pilih atau ketik Desa">
+              </div>
+              <div>
+                <label for="cairSumber">Sumber Dana</label>
+                <select id="cairSumber" required>
+                  <option value="DDS">DDS (Dana Desa Murni)</option>
+                  <option value="SILPA_DDS">SILPA DDS</option>
+                  <option value="ADD">ADD (Alokasi Dana Desa Murni)</option>
+                  <option value="SILPA_ADD">SILPA ADD</option>
+                  <option value="BKK">BKK (Bantuan Keuangan Kabupaten)</option>
+                  <option value="SILPA_BKK">SILPA BKK</option>
+                  <option value="BHP">BHP (Bagi Hasil Pajak & Retribusi)</option>
+                  <option value="SILPA_BHP">SILPA BHP</option>
+                  <option value="PADes">PADes (Pendapatan Asli Desa)</option>
+                  <option value="SILPA_PADes">SILPA PADes</option>
+                  <option value="DLL">DLL (Dana Lain-Lain)</option>
+                  <option value="SILPA_DLL">SILPA DLL</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sisa-banner" id="sisaInfoBox">
+              <span><b>Pagu Sumber Dana:</b> <span id="infoPaguSumber">Rp 0</span></span>
+              <span><b>Sudah Dicairkan:</b> <span id="infoRealSumber">Rp 0</span></span>
+              <span><b>Sisa Pagu Tersedia:</b> <span id="infoSisaSumber" style="color:var(--teal);font-weight:800">Rp 0</span></span>
+            </div>
+
+            <div class="form-grid-3">
+              <div>
+                <label for="cairTanggal">Tanggal Pencairan</label>
+                <input id="cairTanggal" type="date" required>
+              </div>
+              <div>
+                <label for="cairNominal">Besaran Pencairan (Rp)</label>
+                <input id="cairNominal" class="rupiah-input" required placeholder="0">
+              </div>
+              <div>
+                <label for="cairTahap">Tahap / Keterangan / No. SP2D</label>
+                <input id="cairTahap" required placeholder="Contoh: Tahap I / SP2D No. 123">
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+              <div style="font-size:11px;color:var(--muted)">Penginput: <b id="operatorLabel">—</b></div>
+              <button type="submit" class="btn-sync" style="padding:12px 24px">💾 Simpan Transaksi Pencairan</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Log Riwayat Pencairan Terbaru -->
+        <section class="panel" style="overflow:hidden">
+          <div class="tabletop">
+            <h3>Riwayat Transaksi Pencairan Terbaru</h3>
+            <span class="note">Menampilkan 50 transaksi terakhir</span>
+          </div>
+          <div class="tablewrap" style="max-height:420px">
+            <table style="min-width:920px">
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Tanggal Cair</th>
+                  <th>Kecamatan</th>
+                  <th>Desa</th>
+                  <th>Sumber Dana</th>
+                  <th>Besaran Pencairan</th>
+                  <th>Tahap / Keterangan</th>
+                  <th>Operator</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="logTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- SUB-MENU 2A: FORM INPUT / UPDATE PAGU DESA -->
+      <div id="sub-pagu" class="sub-view" style="display:none">
+        <section class="panel" style="padding:22px">
+          <h3 style="margin:0 0 4px;color:var(--navy)">Input / Pembaruan Pagu Anggaran Desa</h3>
+          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Jika nama desa sudah terdaftar pada tahun anggaran yang sama, data pagu akan otomatis terisi dan diperbarui.</p>
+
+          <form id="formPagu">
+            <div class="form-grid-3">
+              <div>
+                <label for="paguTahun">Tahun Anggaran</label>
+                <input id="paguTahun" type="number" value="2026" required>
+              </div>
+              <div>
+                <label for="paguKec">Kecamatan</label>
+                <input id="paguKec" list="listKecamatan" required placeholder="Pilih atau ketik Kecamatan">
+              </div>
+              <div>
+                <label for="paguDesa">Desa</label>
+                <input id="paguDesa" list="listDesa" required placeholder="Pilih atau ketik Desa">
+              </div>
+            </div>
+
+            <div class="fund-input-grid">
+              <div class="fund-pair-box">
+                <h4>1. Dana Desa (DDS)</h4>
+                <div class="pair-fields">
+                  <div><label>Pagu DDS Murni (Rp)</label><input id="in_DDS" class="rupiah-input" placeholder="0"></div>
+                  <div><label>SILPA DDS (Rp)</label><input id="in_SILPA_DDS" class="rupiah-input" placeholder="0"></div>
+                </div>
+              </div>
+
+              <div class="fund-pair-box">
+                <h4>2. Alokasi Dana Desa (ADD)</h4>
+                <div class="pair-fields">
+                  <div><label>Pagu ADD Murni (Rp)</label><input id="in_ADD" class="rupiah-input" placeholder="0"></div>
+                  <div><label>SILPA ADD (Rp)</label><input id="in_SILPA_ADD" class="rupiah-input" placeholder="0"></div>
+                </div>
+              </div>
+
+              <div class="fund-pair-box">
+                <h4>3. Bantuan Keuangan Kabupaten (BKK)</h4>
+                <div class="pair-fields">
+                  <div><label>Pagu BKK Murni (Rp)</label><input id="in_BKK" class="rupiah-input" placeholder="0"></div>
+                  <div><label>SILPA BKK (Rp)</label><input id="in_SILPA_BKK" class="rupiah-input" placeholder="0"></div>
+                </div>
+              </div>
+
+              <div class="fund-pair-box">
+                <h4>4. Dana Bagi Hasil Pajak & Retribusi (BHP)</h4>
+                <div class="pair-fields">
+                  <div><label>Pagu BHP Murni (Rp)</label><input id="in_BHP" class="rupiah-input" placeholder="0"></div>
+                  <div><label>SILPA BHP (Rp)</label><input id="in_SILPA_BHP" class="rupiah-input" placeholder="0"></div>
+                </div>
+              </div>
+
+              <div class="fund-pair-box">
+                <h4>5. Pendapatan Asli Desa (PADes)</h4>
+                <div class="pair-fields">
+                  <div><label>Pagu PADes Murni (Rp)</label><input id="in_PADes" class="rupiah-input" placeholder="0"></div>
+                  <div><label>SILPA PADes (Rp)</label><input id="in_SILPA_PADes" class="rupiah-input" placeholder="0"></div>
+                </div>
+              </div>
+
+              <div class="fund-pair-box">
+                <h4>6. Dana Lain-Lain (DLL)</h4>
+                <div class="pair-fields">
+                  <div><label>Pagu DLL Murni (Rp)</label><input id="in_DLL" class="rupiah-input" placeholder="0"></div>
+                  <div><label>SILPA DLL (Rp)</label><input id="in_SILPA_DLL" class="rupiah-input" placeholder="0"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+              <div style="font-size:13px;font-weight:800;color:var(--navy)">Total Pagu Keseluruhan: <span id="totalPaguPreview" style="color:var(--blue)">Rp 0</span></div>
+              <button type="submit" class="btn-primary" style="padding:12px 24px">💾 Simpan / Perbarui Pagu Desa</button>
+            </div>
+          </form>
+        </section>
+      </div>
     </div>
   </div>
-  <div class="tablewrap">
-    <table>
-      <thead>
-        <tr>
-          <th>No.</th><th>Kecamatan</th><th>Desa</th><th>Total Dana</th><th>Pagu ADD</th><th>Realisasi ADD</th><th>% ADD</th><th>Pagu DDS</th><th>Realisasi DDS</th><th>% DDS</th><th>Dana Lainnya</th><th>Total Realisasi</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
-</section>
 
-<div class="footer">Sumber: Data Live Google Sheets Dinas PMD Kab. Sikka · Angka dalam Rupiah (Rp)</div>
+  <datalist id="listKecamatan"></datalist>
+  <datalist id="listDesa"></datalist>
+
+  <div class="footer">Sumber: Data Live Google Sheets Dinas PMD Kab. Sikka · Klasifikasi Permendagri No. 20 Tahun 2018 · Angka dalam Rupiah (Rp)</div>
 </main>
 
+<!-- MODAL DETAIL RIWAYAT DESA -->
+<div id="detailModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Rincian Realisasi Desa</h3>
+      <button class="modal-close" id="closeModal">✕ Tutup</button>
+    </div>
+    <div class="modal-body" id="modalContent"></div>
+  </div>
+</div>
+
 <script>
-// MASUKKAN URL GOOGLE APPS SCRIPT ANDA DI SINI
+// URL GOOGLE APPS SCRIPT WEB APP
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVgauHo4TFKCCNj1jOmQWYBioeLNgTfi9vGV_dAjXPRtfh-uQqvSdfioJX9hxZagx6nQ/exec";
 
+const FUND_KEYS = [
+  'DDS', 'SILPA_DDS',
+  'ADD', 'SILPA_ADD',
+  'BKK', 'SILPA_BKK',
+  'BHP', 'SILPA_BHP',
+  'PADes', 'SILPA_PADes',
+  'DLL', 'SILPA_DLL'
+];
+
+const FUND_LABELS = {
+  DDS: 'Dana Desa (DDS)',
+  SILPA_DDS: 'SILPA DDS',
+  ADD: 'Alokasi Dana Desa (ADD)',
+  SILPA_ADD: 'SILPA ADD',
+  BKK: 'Bantuan Keuangan Kab. (BKK)',
+  SILPA_BKK: 'SILPA BKK',
+  BHP: 'Bagi Hasil Pajak (BHP)',
+  SILPA_BHP: 'SILPA BHP',
+  PADes: 'Pendapatan Asli Desa (PADes)',
+  SILPA_PADes: 'SILPA PADes',
+  DLL: 'Dana Lain-Lain (DLL)',
+  SILPA_DLL: 'SILPA DLL'
+};
+
 let DATA = [];
+let LOGS = [];
+let CURRENT_AUTH = null;
+
 const $ = id => document.getElementById(id);
 const rupiah = n => 'Rp ' + Math.round(n || 0).toLocaleString('id-ID');
-const short = n => {
+const shortRp = n => {
   if (Math.abs(n) >= 1e12) return 'Rp ' + (n / 1e12).toFixed(2) + ' T';
   if (Math.abs(n) >= 1e9) return 'Rp ' + (n / 1e9).toFixed(2) + ' M';
   if (Math.abs(n) >= 1e6) return 'Rp ' + (n / 1e6).toFixed(1) + ' jt';
   return rupiah(n);
 };
-const pct = (a, b) => b ? a / b * 100 : 0;
+const pct = (a, b) => b > 0 ? (a / b) * 100 : 0;
 const fmtPct = n => (n || 0).toFixed(1) + '%';
-
-// Helper Ambil Nilai Properti Tahan Terhadap Variasi Huruf Besar/Kecil
-function getVal(obj, keys) {
-  if (!obj) return '';
-  for (let k of keys) {
-    if (obj[k] !== undefined && obj[k] !== null) return String(obj[k]).trim();
-  }
-  return '';
-}
-
-function getNum(obj, key) {
-  if (!obj) return 0;
-  let val = obj[key] ?? obj[key.toLowerCase()] ?? obj[key.toUpperCase()] ?? 0;
-  return Number(val) || 0;
-}
-
-function getKec(x) { return getVal(x, ['kecamatan', 'Kecamatan', 'KECAMATAN', 'kec']); }
-function getDesa(x) { return getVal(x, ['desa', 'Desa', 'DESA', 'namadesa']); }
-
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const unique = a => [...new Set(a)].filter(Boolean).sort((a, b) => String(a).localeCompare(String(b), 'id'));
 
-function fill(el, arr, first) {
-  el.innerHTML = `<option value="">${first}</option>` + arr.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+function showLoader(msg) {
+  $('loaderText').textContent = msg || 'Memproses data...';
+  $('loader').style.display = 'flex';
 }
-function esc(v) {
-  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hideLoader() {
+  $('loader').style.display = 'none';
 }
 
+// ==================== SHA-256 WEB CRYPTO HELPER ====================
+async function sha256Hex(message) {
+  const msgBuffer = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ==================== FORMAT INPUT RUPIAH ====================
+function parseRupiah(str) {
+  return Number(String(str || '').replace(/[^0-9]/g, '')) || 0;
+}
+function bindRupiahInputs() {
+  document.querySelectorAll('.rupiah-input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const raw = parseRupiah(inp.value);
+      inp.value = raw > 0 ? raw.toLocaleString('id-ID') : '';
+      updateTotalPaguPreview();
+    });
+  });
+}
+
+// ==================== FETCH & RENDER DASHBOARD ====================
 async function fetchData() {
-  $('loader').style.display = 'flex';
+  showLoader('Memuat data realisasi keuangan terbaru...');
   try {
     const res = await fetch(GOOGLE_SCRIPT_URL);
-    if (!res.ok) throw new Error('HTTP error ' + res.status);
-    DATA = await res.json();
+    const json = await res.json();
+    if (json.status === 'error') throw new Error(json.message);
+
+    DATA = Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : []);
+    LOGS = Array.isArray(json.logs) ? json.logs : [];
+
     initFilterKecamatan();
     syncDesa();
-    render();
+    updateDatalists();
+    renderDashboard();
+    renderLogTable();
+    updateSisaInfoBanner();
+
     const now = new Date();
-    $('lastUpdate').textContent = 'UPDATE: ' + now.toLocaleDateString('id-ID') + ' ' + now.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'});
+    $('lastUpdate').textContent = 'UPDATE: ' + now.toLocaleDateString('id-ID') + ' ' + now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
   } catch (err) {
-    alert("Gagal memuat data dari Google Sheets. Pastikan URL Apps Script sudah benar.");
+    alert('Gagal memuat data dari Google Sheets: ' + err.message);
     console.error(err);
   } finally {
-    $('loader').style.display = 'none';
+    hideLoader();
   }
 }
 
 function initFilterKecamatan() {
-  fill($('kec'), unique(DATA.map(x => getKec(x))), 'Semua Kecamatan');
+  const old = $('kec').value;
+  const list = unique(DATA.map(x => x.kecamatan));
+  $('kec').innerHTML = '<option value="">Semua Kecamatan</option>' + list.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  if (list.includes(old)) $('kec').value = old;
 }
 
 function syncDesa() {
-  let old = $('desa').value, k = $('kec').value;
-  fill($('desa'), unique(DATA.filter(x => !k || getKec(x) === k).map(x => getDesa(x))), 'Semua Desa');
-  if ([...$('desa').options].some(o => o.value === old)) $('desa').value = old;
+  const old = $('desa').value;
+  const k = $('kec').value;
+  const list = unique(DATA.filter(x => !k || x.kecamatan === k).map(x => x.desa));
+  $('desa').innerHTML = '<option value="">Semua Desa</option>' + list.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  if (list.includes(old)) $('desa').value = old;
+}
+
+function updateDatalists() {
+  const kecs = unique(DATA.map(x => x.kecamatan));
+  const desas = unique(DATA.map(x => x.desa));
+  $('listKecamatan').innerHTML = kecs.map(k => `<option value="${esc(k)}">`).join('');
+  $('listDesa').innerHTML = desas.map(d => `<option value="${esc(d)}">`).join('');
 }
 
 function rowsNow() {
-  let k = $('kec').value, d = $('desa').value, q = $('search').value.toLowerCase().trim();
-  return DATA.filter(x => {
-    let kecX = getKec(x);
-    let desaX = getDesa(x);
-    return (!k || kecX === k) && (!d || desaX === d) && (!q || desaX.toLowerCase().includes(q) || kecX.toLowerCase().includes(q));
+  const k = $('kec').value;
+  const d = $('desa').value;
+  const q = $('search').value.toLowerCase().trim();
+  return DATA.filter(x =>
+    (!k || x.kecamatan === k) &&
+    (!d || x.desa === d) &&
+    (!q || x.desa.toLowerCase().includes(q) || x.kecamatan.toLowerCase().includes(q))
+  );
+}
+
+function getAggByMode(row, mode) {
+  if (mode === 'MURNI') return { pagu: row.totalPaguMurni || 0, real: row.totalRealMurni || 0 };
+  if (mode === 'SILPA') return { pagu: row.totalPaguSilpa || 0, real: row.totalRealSilpa || 0 };
+  return { pagu: row.totalPagu || 0, real: row.totalRealisasi || 0 };
+}
+
+function renderDashboard() {
+  const rows = rowsNow();
+  const mode = $('kelompokDana').value;
+  const n = rows.length;
+
+  let totPagu = 0, totReal = 0;
+  rows.forEach(r => {
+    const agg = getAggByMode(r, mode);
+    totPagu += agg.pagu;
+    totReal += agg.real;
   });
-}
 
-function sum(a, key) { 
-  return a.reduce((t, x) => t + getNum(x, key), 0); 
-}
+  const sisa = totPagu - totReal;
+  const ratio = pct(totReal, totPagu);
 
-function render() {
-  let a = rowsNow(), n = a.length, pA = sum(a, 'paguADD'), rA = sum(a, 'realisasiADD'), pD = sum(a, 'paguDDS'), rD = sum(a, 'realisasiDDS'), other = sum(a, 'danaLainnya'), real = sum(a, 'totalRealisasi'), pagu = pA + pD, ratio = pct(real, pagu);
-  
   $('nDesa').textContent = n.toLocaleString('id-ID');
-  $('pagu').textContent = short(pagu);
-  $('realisasi').textContent = short(real);
+  $('pagu').textContent = shortRp(totPagu);
+  $('paguSub').textContent = rupiah(totPagu);
+  $('realisasi').textContent = shortRp(totReal);
+  $('realisasiSub').textContent = rupiah(totReal);
   $('rasio').textContent = fmtPct(ratio);
-  
-  $('realisasiSub').textContent = rupiah(real) + ' total realisasi';
-  $('scope').textContent = $('desa').value ? `Desa ${$('desa').value} · ${$('kec').value}` : ($('kec').value || 'Seluruh kecamatan');
-  
-  $('fundChart').innerHTML = [['ADD', pA, rA], ['DDS', pD, rD]].map(([name, p, r]) => `
-    <div class="barrow">
-      <span><b>${name}</b></span>
-      <div class="track">
-        <i class="seg" style="width:100%;background:#28618b"></i>
-        <i class="seg" style="width:${Math.min(100, pct(r, p))}%;background:#168b83;margin-left:-100%"></i>
-      </div>
-      <span class="val">${fmtPct(pct(r, p))}</span>
-    </div>
-    <div style="font-size:10px;color:#738398;margin:-8px 0 12px 0">Pagu ${rupiah(p)} · Realisasi ${rupiah(r)}</div>`).join('');
-    
-  $('percentChart').innerHTML = [['ADD', rA, pA], ['DDS', rD, pD], ['Gabungan ADD + DDS', rA + rD, pagu]].map(([name, r, p]) => `
-    <div class="progress-item">
-      <div class="phead"><b>${name}</b><span>${fmtPct(pct(r, p))}</span></div>
-      <div class="progress"><i style="width:${Math.min(100, pct(r, p))}%"></i></div>
-    </div>`).join('') + `
-    <div class="progress-item">
-      <div class="phead"><b>Dana Lainnya</b><span>${rupiah(other)}</span></div>
-      <div style="font-size:10px;color:#8290a0">Ditampilkan sebagai komponen tambahan pada total realisasi</div>
-    </div>`;
+  $('sisaSub').textContent = 'Sisa pagu: ' + shortRp(sisa);
+  $('scope').textContent = $('desa').value
+    ? `Desa ${$('desa').value} · Kec. ${$('kec').value}`
+    : ($('kec').value ? `Kecamatan ${$('kec').value}` : 'Seluruh Kecamatan dan Desa');
 
-  let g = {};
-  a.forEach(x => {
-    let k = getKec(x);
-    (g[k] ??= []).push(x);
+  // Hitung agregat per 6 kelompok sumber dana sesuai mode (ALL / MURNI / SILPA)
+  const sources = ['DDS', 'ADD', 'BKK', 'BHP', 'PADes', 'DLL'];
+  const srcStats = sources.map(src => {
+    let p = 0, r = 0;
+    rows.forEach(item => {
+      const pm = (item.pagu && item.pagu[src]) || 0;
+      const ps = (item.pagu && item.pagu['SILPA_' + src]) || 0;
+      const rm = (item.realisasi && item.realisasi[src]) || 0;
+      const rs = (item.realisasi && item.realisasi['SILPA_' + src]) || 0;
+      if (mode === 'MURNI') { p += pm; r += rm; }
+      else if (mode === 'SILPA') { p += ps; r += rs; }
+      else { p += (pm + ps); r += (rm + rs); }
+    });
+    return { name: src, pagu: p, real: r };
   });
-  let ks = Object.keys(g).sort((x, y) => x.localeCompare(y, 'id'));
-  
-  $('kecChart').innerHTML = ks.length ? ks.map(k => {
-    let v = g[k], p = sum(v, 'paguADD') + sum(v, 'paguDDS'), r = sum(v, 'realisasiADD') + sum(v, 'realisasiDDS');
+
+  // Tambahan baris khusus Total SILPA
+  let totPaguSilpa = 0, totRealSilpa = 0;
+  rows.forEach(item => {
+    totPaguSilpa += (item.totalPaguSilpa || 0);
+    totRealSilpa += (item.totalRealSilpa || 0);
+  });
+
+  const chartItems = [...srcStats, { name: 'Total SILPA', pagu: totPaguSilpa, real: totRealSilpa }];
+
+  // Grafik 1: Perbandingan Pagu & Realisasi
+  $('fundChart').innerHTML = chartItems.map(s => {
+    const pVal = pct(s.real, s.pagu);
+    return `
+      <div class="barrow">
+        <span><b>${s.name}</b></span>
+        <div class="track">
+          <i class="seg" style="width:${s.pagu > 0 ? 100 : 0}%;background:#28618b"></i>
+          <i class="seg" style="width:${Math.min(100, pVal)}%;background:#168b83;margin-left:-100%"></i>
+        </div>
+        <span class="val">${fmtPct(pVal)}</span>
+      </div>
+      <div class="sub-bar-info">Pagu ${rupiah(s.pagu)} · Realisasi ${rupiah(s.real)}</div>
+    `;
+  }).join('');
+
+  // Grafik 2: Persentase Penyerapan
+  $('percentChart').innerHTML = chartItems.map(s => {
+    const pVal = pct(s.real, s.pagu);
+    return `
+      <div class="progress-item">
+        <div class="phead">
+          <b>${s.name}</b>
+          <span>${fmtPct(pVal)} (${shortRp(s.real)} / ${shortRp(s.pagu)})</span>
+        </div>
+        <div class="progress"><i style="width:${Math.min(100, pVal)}%"></i></div>
+      </div>
+    `;
+  }).join('');
+
+  // Grafik 3: Rekapitulasi per Kecamatan
+  const kecMap = {};
+  rows.forEach(r => {
+    if (!kecMap[r.kecamatan]) kecMap[r.kecamatan] = { pagu: 0, real: 0 };
+    const agg = getAggByMode(r, mode);
+    kecMap[r.kecamatan].pagu += agg.pagu;
+    kecMap[r.kecamatan].real += agg.real;
+  });
+  const kecNames = Object.keys(kecMap).sort((a, b) => a.localeCompare(b, 'id'));
+
+  $('kecChart').innerHTML = kecNames.length ? kecNames.map(k => {
+    const item = kecMap[k];
+    const pVal = pct(item.real, item.pagu);
     return `
       <div class="barrow">
         <span title="${esc(k)}"><b>${esc(k)}</b></span>
-        <div class="track"><i class="seg" style="width:${Math.min(100, pct(r, p))}%;background:#168b83"></i></div>
-        <span class="val">${fmtPct(pct(r, p))}</span>
-      </div>`;
+        <div class="track"><i class="seg" style="width:${Math.min(100, pVal)}%;background:#168b83"></i></div>
+        <span class="val">${fmtPct(pVal)}</span>
+      </div>
+      <div class="sub-bar-info">Pagu ${rupiah(item.pagu)} · Realisasi ${rupiah(item.real)}</div>
+    `;
   }).join('') : '<div class="empty">Tidak ada data untuk filter ini.</div>';
 
-  $('count').textContent = n + ' desa ditampilkan';
-  
-  const sortedRows = a.slice().sort((x, y) => getKec(x).localeCompare(getKec(y), 'id') || getDesa(x).localeCompare(getDesa(y), 'id'));
+  // Tabel Rincian Desa
+  $('count').textContent = `${n} desa ditampilkan · Klik baris desa untuk rincian riwayat pencairan`;
+  const sorted = rows.slice().sort((a, b) => a.kecamatan.localeCompare(b.kecamatan, 'id') || a.desa.localeCompare(b.desa, 'id'));
 
-  $('tbody').innerHTML = sortedRows.length ? sortedRows.map((x, i) => `
-    <tr>
-      <td>${i + 1}</td>
-      <td>${esc(getKec(x))}</td>
-      <td><b>${esc(getDesa(x))}</b></td>
-      <td>${rupiah(getNum(x, 'totalDana'))}</td>
-      <td>${rupiah(getNum(x, 'paguADD'))}</td>
-      <td>${rupiah(getNum(x, 'realisasiADD'))}</td>
-      <td class="pct">${fmtPct(getNum(x, 'persenADD'))}</td>
-      <td>${rupiah(getNum(x, 'paguDDS'))}</td>
-      <td>${rupiah(getNum(x, 'realisasiDDS'))}</td>
-      <td class="pct">${fmtPct(getNum(x, 'persenDDS'))}</td>
-      <td>${rupiah(getNum(x, 'danaLainnya'))}</td>
-      <td><b>${rupiah(getNum(x, 'totalRealisasi'))}</b></td>
-    </tr>`).join('') : '<tr><td colspan="12" class="empty">Tidak ada data sesuai filter.</td></tr>';
+  $('tbody').innerHTML = sorted.length ? sorted.map((x, i) => {
+    const p = x.pagu || {}, r = x.realisasi || {};
+    const agg = getAggByMode(x, mode);
+    const pDDS = (p.DDS || 0) + (p.SILPA_DDS || 0), rDDS = (r.DDS || 0) + (r.SILPA_DDS || 0);
+    const pADD = (p.ADD || 0) + (p.SILPA_ADD || 0), rADD = (r.ADD || 0) + (r.SILPA_ADD || 0);
+    const pBKK = (p.BKK || 0) + (p.SILPA_BKK || 0), rBKK = (r.BKK || 0) + (r.SILPA_BKK || 0);
+    const pBHP = (p.BHP || 0) + (p.SILPA_BHP || 0), rBHP = (r.BHP || 0) + (r.SILPA_BHP || 0);
+    const pPAD = (p.PADes || 0) + (p.SILPA_PADes || 0), rPAD = (r.PADes || 0) + (r.SILPA_PADes || 0);
+    const pDLL = (p.DLL || 0) + (p.SILPA_DLL || 0), rDLL = (r.DLL || 0) + (r.SILPA_DLL || 0);
+
+    return `
+      <tr onclick="openDesaDetail('${esc(x.kecamatan)}','${esc(x.desa)}')">
+        <td>${i + 1}</td>
+        <td>${esc(x.kecamatan)}</td>
+        <td><span class="desa-link">${esc(x.desa)}</span></td>
+        <td><b>${rupiah(agg.pagu)}</b></td>
+        <td>${rupiah(pDDS)}</td><td>${rupiah(rDDS)}</td>
+        <td>${rupiah(pADD)}</td><td>${rupiah(rADD)}</td>
+        <td>${rupiah(pBKK)}</td><td>${rupiah(rBKK)}</td>
+        <td>${rupiah(pBHP)}</td><td>${rupiah(rBHP)}</td>
+        <td>${rupiah(pPAD)}</td><td>${rupiah(rPAD)}</td>
+        <td>${rupiah(pDLL)}</td><td>${rupiah(rDLL)}</td>
+        <td>${rupiah(x.totalPaguSilpa)}</td><td>${rupiah(x.totalRealSilpa)}</td>
+        <td><b>${rupiah(agg.real)}</b></td>
+        <td>${rupiah(agg.pagu - agg.real)}</td>
+        <td class="pct">${fmtPct(pct(agg.real, agg.pagu))}</td>
+      </tr>
+    `;
+  }).join('') : '<tr><td colspan="21" class="empty">Tidak ada data sesuai filter aktif.</td></tr>';
 }
 
-// Fungsi Ekspor ke CSV
-function downloadCSV() {
-  const rows = rowsNow().slice().sort((x, y) => getKec(x).localeCompare(getKec(y), 'id') || getDesa(x).localeCompare(getDesa(y), 'id'));
-  if (!rows.length) {
-    alert('Tidak ada data untuk diunduh.');
-    return;
-  }
-  const headers = ['No', 'Kecamatan', 'Desa', 'Total Dana', 'Pagu ADD', 'Realisasi ADD', '% ADD', 'Pagu DDS', 'Realisasi DDS', '% DDS', 'Dana Lainnya', 'Total Realisasi'];
-  const csvLines = [headers.join(',')];
-  
-  rows.forEach((x, i) => {
-    const line = [
-      i + 1,
-      `"${getKec(x).replace(/"/g, '""')}"`,
-      `"${getDesa(x).replace(/"/g, '""')}"`,
-      getNum(x, 'totalDana'),
-      getNum(x, 'paguADD'),
-      getNum(x, 'realisasiADD'),
-      getNum(x, 'persenADD').toFixed(2),
-      getNum(x, 'paguDDS'),
-      getNum(x, 'realisasiDDS'),
-      getNum(x, 'persenDDS').toFixed(2),
-      getNum(x, 'danaLainnya'),
-      getNum(x, 'totalRealisasi')
+// ==================== MODAL DETAIL RIWAYAT DESA ====================
+function openDesaDetail(kec, desa) {
+  const row = DATA.find(x => x.kecamatan === kec && x.desa === desa);
+  if (!row) return;
+
+  $('modalTitle').textContent = `Rincian Pagu & Riwayat Pencairan — Desa ${desa} (Kec. ${kec})`;
+
+  const cardsHtml = FUND_KEYS.map(k => {
+    const pVal = (row.pagu && row.pagu[k]) || 0;
+    const rVal = (row.realisasi && row.realisasi[k]) || 0;
+    return `
+      <div class="mini-card">
+        <div class="m-title">${FUND_LABELS[k]}</div>
+        <div class="m-val">Pagu: ${rupiah(pVal)}</div>
+        <div class="m-sub">Real: ${rupiah(rVal)} (${fmtPct(pct(rVal, pVal))})</div>
+      </div>
+    `;
+  }).join('');
+
+  const desaLogs = LOGS.filter(l => l.kecamatan === kec && l.desa === desa);
+  const logsHtml = desaLogs.length ? `
+    <table style="min-width:100%">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Tanggal Cair</th>
+          <th>Sumber Dana</th>
+          <th>Besaran Pencairan</th>
+          <th>Tahap / Keterangan</th>
+          <th>Operator</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${desaLogs.map((l, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td style="text-align:left">${esc(l.tanggalCair)}</td>
+            <td style="text-align:left"><b>${esc(FUND_LABELS[l.sumberDana] || l.sumberDana)}</b></td>
+            <td><b>${rupiah(l.nominal)}</b></td>
+            <td style="text-align:left">${esc(l.keterangan)}</td>
+            <td style="text-align:left">${esc(l.operator)}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  ` : '<div class="empty">Belum ada catatan transaksi pencairan untuk desa ini.</div>';
+
+  $('modalContent').innerHTML = `
+    <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:8px">Rincian 12 Pos Sumber Dana (Murni & SILPA)</div>
+    <div class="mini-grid">${cardsHtml}</div>
+    <div style="font-size:12px;font-weight:800;color:var(--navy);margin:14px 0 8px">Riwayat Tanggal & Besaran Pencairan</div>
+    <div style="overflow:auto;border:1px solid var(--line);border-radius:10px">${logsHtml}</div>
+  `;
+
+  $('detailModal').classList.add('open');
+}
+$('closeModal').addEventListener('click', () => $('detailModal').classList.remove('open'));
+$('detailModal').addEventListener('click', e => { if (e.target === $('detailModal')) $('detailModal').classList.remove('open'); });
+
+// ==================== EKSPOR CSV ====================
+$('csv').addEventListener('click', () => {
+  const rows = rowsNow();
+  if (!rows.length) return alert('Tidak ada data untuk diunduh.');
+
+  const headers = [
+    'Kecamatan', 'Desa',
+    'Pagu_DDS', 'SILPA_DDS', 'Real_DDS', 'Real_SILPA_DDS',
+    'Pagu_ADD', 'SILPA_ADD', 'Real_ADD', 'Real_SILPA_ADD',
+    'Pagu_BKK', 'SILPA_BKK', 'Real_BKK', 'Real_SILPA_BKK',
+    'Pagu_BHP', 'SILPA_BHP', 'Real_BHP', 'Real_SILPA_BHP',
+    'Pagu_PADes', 'SILPA_PADes', 'Real_PADes', 'Real_SILPA_PADes',
+    'Pagu_DLL', 'SILPA_DLL', 'Real_DLL', 'Real_SILPA_DLL',
+    'Total_Pagu', 'Total_Realisasi', 'Sisa_Pagu', 'Persen_Serapan'
+  ];
+
+  const lines = [headers.join(',')];
+  rows.forEach(x => {
+    const p = x.pagu || {}, r = x.realisasi || {};
+    const vals = [
+      `"${x.kecamatan}"`, `"${x.desa}"`,
+      p.DDS||0, p.SILPA_DDS||0, r.DDS||0, r.SILPA_DDS||0,
+      p.ADD||0, p.SILPA_ADD||0, r.ADD||0, r.SILPA_ADD||0,
+      p.BKK||0, p.SILPA_BKK||0, r.BKK||0, r.SILPA_BKK||0,
+      p.BHP||0, p.SILPA_BHP||0, r.BHP||0, r.SILPA_BHP||0,
+      p.PADes||0, p.SILPA_PADes||0, r.PADes||0, r.SILPA_PADes||0,
+      p.DLL||0, p.SILPA_DLL||0, r.DLL||0, r.SILPA_DLL||0,
+      x.totalPagu||0, x.totalRealisasi||0, x.sisaPagu||0, (x.persenSerapan||0).toFixed(2)
     ];
-    csvLines.push(line.join(','));
+    lines.push(vals.join(','));
   });
 
-  const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `Realisasi_Dana_Desa_Sikka_${new Date().toISOString().slice(0,10)}.csv`;
-  link.click();
-  URL.revokeObjectURL(url);
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Realisasi_Keuangan_Desa_Sikka_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+});
+
+// ==================== AUTENTIKASI SHA-256 & SESI ====================
+function checkSavedSession() {
+  const saved = sessionStorage.getItem('keudes_sikka_auth');
+  if (saved) {
+    try {
+      CURRENT_AUTH = JSON.parse(saved);
+      applyLoggedInUI();
+    } catch (e) {
+      sessionStorage.removeItem('keudes_sikka_auth');
+    }
+  }
 }
 
-// Event Listeners
-$('kec').addEventListener('change', () => { syncDesa(); render(); });
-$('desa').addEventListener('change', render);
-$('search').addEventListener('input', render);
-$('reset').addEventListener('click', () => { $('kec').value = ''; $('desa').value = ''; $('search').value = ''; syncDesa(); render(); });
+function applyLoggedInUI() {
+  if (!CURRENT_AUTH) {
+    $('loginBox').style.display = 'block';
+    $('inputWorkspace').style.display = 'none';
+    return;
+  }
+
+  $('loginBox').style.display = 'none';
+  $('inputWorkspace').style.display = 'block';
+
+  const u = CURRENT_AUTH.user;
+  const wilayah = u.role === 'admin_pmd'
+    ? 'Akses Penuh Seluruh Kecamatan & Desa'
+    : `Wilayah Tugas: ${u.desa ? 'Desa ' + u.desa + ', ' : ''}${u.kecamatan ? 'Kec. ' + u.kecamatan : ''}`;
+
+  $('userInfoText').innerHTML = `👤 <b>${esc(u.namaLengkap)}</b> (${esc(u.role.toUpperCase())}) · <span>${esc(wilayah)}</span>`;
+  $('operatorLabel').textContent = `${u.namaLengkap} (${u.username})`;
+
+  // Kunci input wilayah jika bendahara desa terikat kecamatan/desa tertentu
+  if (u.role === 'bendahara_desa') {
+    if (u.kecamatan) {
+      $('cairKec').value = u.kecamatan; $('cairKec').disabled = true;
+      $('paguKec').value = u.kecamatan; $('paguKec').disabled = true;
+    }
+    if (u.desa) {
+      $('cairDesa').value = u.desa; $('cairDesa').disabled = true;
+      $('paguDesa').value = u.desa; $('paguDesa').disabled = true;
+      autofillExistingPagu();
+    }
+  } else {
+    $('cairKec').disabled = false; $('cairDesa').disabled = false;
+    $('paguKec').disabled = false; $('paguDesa').disabled = false;
+  }
+  updateSisaInfoBanner();
+}
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const username = $('loginUser').value.trim();
+  const password = $('loginPass').value;
+
+  showLoader('Memverifikasi kredensial SHA-256...');
+  try {
+    const passwordHash = await sha256Hex(password);
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'login', username, passwordHash })
+    });
+    const json = await res.json();
+
+    if (json.status !== 'success') {
+      throw new Error(json.message || 'Login gagal.');
+    }
+
+    CURRENT_AUTH = {
+      username: json.user.username,
+      passwordHash: passwordHash,
+      user: json.user
+    };
+    sessionStorage.setItem('keudes_sikka_auth', JSON.stringify(CURRENT_AUTH));
+    $('loginPass').value = '';
+    applyLoggedInUI();
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    hideLoader();
+  }
+});
+
+$('logoutBtn').addEventListener('click', () => {
+  CURRENT_AUTH = null;
+  sessionStorage.removeItem('keudes_sikka_auth');
+  applyLoggedInUI();
+});
+
+// ==================== LOGIKA FORM INPUT PAGU & PENCAIRAN ====================
+function updateTotalPaguPreview() {
+  let sum = 0;
+  FUND_KEYS.forEach(k => { sum += parseRupiah($('in_' + k).value); });
+  $('totalPaguPreview').textContent = rupiah(sum);
+}
+
+function autofillExistingPagu() {
+  const k = $('paguKec').value.trim().toLowerCase();
+  const d = $('paguDesa').value.trim().toLowerCase();
+  const found = DATA.find(x => x.kecamatan.toLowerCase() === k && x.desa.toLowerCase() === d);
+
+  FUND_KEYS.forEach(key => {
+    const val = found && found.pagu ? (found.pagu[key] || 0) : 0;
+    $('in_' + key).value = val > 0 ? val.toLocaleString('id-ID') : '';
+  });
+  updateTotalPaguPreview();
+}
+
+$('paguKec').addEventListener('change', autofillExistingPagu);
+$('paguDesa').addEventListener('change', autofillExistingPagu);
+
+$('formPagu').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!CURRENT_AUTH) return alert('Silakan login terlebih dahulu.');
+
+  const paguObj = {};
+  FUND_KEYS.forEach(k => { paguObj[k] = parseRupiah($('in_' + k).value); });
+
+  const payload = {
+    action: 'savePagu',
+    auth: { username: CURRENT_AUTH.username, passwordHash: CURRENT_AUTH.passwordHash },
+    tahun: $('paguTahun').value.trim(),
+    kecamatan: $('paguKec').value.trim(),
+    desa: $('paguDesa').value.trim(),
+    pagu: paguObj
+  };
+
+  showLoader('Menyimpan data pagu ke Google Sheets...');
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message);
+
+    alert(json.message);
+    await fetchData();
+  } catch (err) {
+    alert('Gagal menyimpan pagu: ' + err.message);
+  } finally {
+    hideLoader();
+  }
+});
+
+// Info Sisa Pagu Real-Time saat mengisi form pencairan
+function getCurrentSumberBalance() {
+  const k = $('cairKec').value.trim().toLowerCase();
+  const d = $('cairDesa').value.trim().toLowerCase();
+  const src = $('cairSumber').value;
+  const found = DATA.find(x => x.kecamatan.toLowerCase() === k && x.desa.toLowerCase() === d);
+  const pagu = found && found.pagu ? (found.pagu[src] || 0) : 0;
+  const real = found && found.realisasi ? (found.realisasi[src] || 0) : 0;
+  return { pagu, real, sisa: pagu - real, found: !!found };
+}
+
+function updateSisaInfoBanner() {
+  const bal = getCurrentSumberBalance();
+  $('infoPaguSumber').textContent = rupiah(bal.pagu);
+  $('infoRealSumber').textContent = rupiah(bal.real);
+  $('infoSisaSumber').textContent = rupiah(bal.sisa);
+  $('infoSisaSumber').style.color = bal.sisa < 0 ? 'var(--red)' : 'var(--teal)';
+}
+
+$('cairKec').addEventListener('input', updateSisaInfoBanner);
+$('cairDesa').addEventListener('input', updateSisaInfoBanner);
+$('cairSumber').addEventListener('change', updateSisaInfoBanner);
+
+$('formPencairan').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!CURRENT_AUTH) return alert('Silakan login terlebih dahulu.');
+
+  const nominalCair = parseRupiah($('cairNominal').value);
+  if (nominalCair <= 0) return alert('Besaran pencairan harus lebih dari Rp 0.');
+
+  const bal = getCurrentSumberBalance();
+  if (!bal.found) {
+    const ok = confirm('Pagu untuk desa ini belum terdaftar di Master Pagu. Tetap lanjutkan pencatatan pencairan?');
+    if (!ok) return;
+  } else if (nominalCair > bal.sisa) {
+    const ok = confirm(`Peringatan: Besaran pencairan (${rupiah(nominalCair)}) melebihi sisa pagu (${rupiah(bal.sisa)}). Tetap simpan transaksi ini?`);
+    if (!ok) return;
+  }
+
+  const payload = {
+    action: 'addPencairan',
+    auth: { username: CURRENT_AUTH.username, passwordHash: CURRENT_AUTH.passwordHash },
+    kecamatan: $('cairKec').value.trim(),
+    desa: $('cairDesa').value.trim(),
+    sumberDana: $('cairSumber').value,
+    tanggalCair: $('cairTanggal').value,
+    nominalCair: nominalCair,
+    tahapKeterangan: $('cairTahap').value.trim(),
+    operator: CURRENT_AUTH.user.namaLengkap
+  };
+
+  showLoader('Mencatat transaksi pencairan...');
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message);
+
+    alert(json.message);
+    $('cairNominal').value = '';
+    $('cairTahap').value = '';
+    await fetchData();
+  } catch (err) {
+    alert('Gagal menyimpan pencairan: ' + err.message);
+  } finally {
+    hideLoader();
+  }
+});
+
+function renderLogTable() {
+  const recent = LOGS.slice(0, 50);
+  $('logTbody').innerHTML = recent.length ? recent.map((l, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td style="text-align:left">${esc(l.tanggalCair)}</td>
+      <td style="text-align:left">${esc(l.kecamatan)}</td>
+      <td style="text-align:left"><b>${esc(l.desa)}</b></td>
+      <td style="text-align:left">${esc(FUND_LABELS[l.sumberDana] || l.sumberDana)}</td>
+      <td><b>${rupiah(l.nominal)}</b></td>
+      <td style="text-align:left">${esc(l.keterangan)}</td>
+      <td style="text-align:left">${esc(l.operator)}</td>
+      <td style="text-align:center">
+        <button class="btn-danger" onclick="deleteLog('${esc(l.id)}')">Hapus</button>
+      </td>
+    </tr>
+  `).join('') : '<tr><td colspan="9" class="empty">Belum ada riwayat transaksi pencairan.</td></tr>';
+}
+
+async function deleteLog(idTrx) {
+  if (!CURRENT_AUTH) return alert('Sesi berakhir, silakan login ulang.');
+  if (!confirm(`Yakin ingin menghapus transaksi ${idTrx}? Saldo realisasi akan otomatis dihitung ulang.`)) return;
+
+  showLoader('Menghapus transaksi...');
+  try {
+    const res = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'deletePencairan',
+        auth: { username: CURRENT_AUTH.username, passwordHash: CURRENT_AUTH.passwordHash },
+        id: idTrx
+      })
+    });
+    const json = await res.json();
+    if (json.status !== 'success') throw new Error(json.message);
+
+    alert(json.message);
+    await fetchData();
+  } catch (err) {
+    alert('Gagal menghapus transaksi: ' + err.message);
+  } finally {
+    hideLoader();
+  }
+}
+
+// ==================== NAVIGASI TAB & EVENT LISTENERS ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+    btn.classList.add('active');
+    $('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.sub-view').forEach(v => v.style.display = 'none');
+    btn.classList.add('active');
+    $(btn.dataset.subtab).style.display = 'block';
+  });
+});
+
+$('kec').addEventListener('change', () => { syncDesa(); renderDashboard(); });
+$('desa').addEventListener('change', renderDashboard);
+$('kelompokDana').addEventListener('change', renderDashboard);
+$('search').addEventListener('input', renderDashboard);
+$('reset').addEventListener('click', () => {
+  $('kec').value = '';
+  $('desa').value = '';
+  $('kelompokDana').value = 'ALL';
+  $('search').value = '';
+  syncDesa();
+  renderDashboard();
+});
 $('sync').addEventListener('click', fetchData);
-$('csv').addEventListener('click', downloadCSV);
 
-// Auto-Refresh tiap 5 menit
-setInterval(fetchData, 300000);
+// Set default tanggal cair ke hari ini
+$('cairTanggal').valueAsDate = new Date();
 
-// Inisialisasi awal (cukup dipanggil 1 kali)
+// Inisialisasi
+bindRupiahInputs();
+checkSavedSession();
 fetchData();
+setInterval(fetchData, 300000); // Auto-refresh setiap 5 menit
 </script>
 </body>
 </html>
