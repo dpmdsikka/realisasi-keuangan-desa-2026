@@ -1215,7 +1215,7 @@
           <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
             <div>
               <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Username</label>
-              <input type="text" class="control" id="loginUsername" required autocomplete="username" placeholder="Masukkan username" />
+              <input type="text" class="control" id="loginUsername" required autocomplete="username" placeholder="Contoh: admin atau user_desa" />
             </div>
             <div>
               <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Password</label>
@@ -1418,8 +1418,8 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4FCT7kZCNA5BNt12Rva2rnv-bRS5Si8zvaSNH_DKrFGDbubzj_u95om2UHTaTtBhORQ/exec";
-    const SESSION_KEY = "sikka_keuangan_desa_session_v2";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVgauHo4TFKCCNj1jOmQWYBioeLNgTfi9vGV_dAjXPRtfh-uQqvSdfioJX9hxZagx6nQ/exec";
+    const SESSION_KEY = "sikka_keuangan_desa_session_v3";
 
     const POS_CONFIG = [
       { key: "DDS", label: "DDS", full: "Dana Desa", group: "MURNI", featured: "featured-green" },
@@ -1450,6 +1450,11 @@
         search: ""
       }
     };
+
+    function isAllScope(val) {
+      const s = String(val || "").trim().toLowerCase();
+      return !s || s === "semua kecamatan" || s === "semua desa" || s === "all" || s === "*";
+    }
 
     function formatRupiah(num) {
       const n = Number(num) || 0;
@@ -1549,27 +1554,30 @@
 
       if (u) {
         const initials = (u.namaLengkap || u.username || "OP")
-          .split(/\s+/)
+          .replace(/^Bendahara_/i, "")
+          .split(/[_\s]+/)
+          .filter(Boolean)
           .map(w => w[0])
           .join("")
           .slice(0, 2)
           .toUpperCase();
 
-        roleBadge.textContent = u.role === "admin_pmd" ? "Admin PMD" : "Bendahara Desa";
+        const isFull = u.role === "admin_pmd" || (isAllScope(u.kecamatan) && isAllScope(u.desa));
+        roleBadge.textContent = isFull ? "Admin PMD" : "Operator Desa";
         sessionPill.textContent = "Aktif";
         opName.textContent = u.namaLengkap || u.username;
-        opScope.textContent = u.role === "admin_pmd"
+        opScope.textContent = isFull
           ? "Akses Penuh Kabupaten Sikka"
           : `Desa ${u.desa || "-"}, Kec. ${u.kecamatan || "-"}`;
-        opAvatar.textContent = initials;
-        railAvatar.textContent = initials;
+        opAvatar.textContent = initials || "OP";
+        railAvatar.textContent = initials || "OP";
         opAuthBtn.textContent = "Kelola Input";
 
         loginPanel.classList.add("hidden");
         authWorkspace.classList.remove("hidden");
         document.getElementById("authUserTitle").textContent = `${u.namaLengkap} (${u.username})`;
         document.getElementById("authUserMeta").textContent =
-          `Role: ${u.role} • Wilayah: ${u.role === "admin_pmd" ? "Semua Kecamatan & Desa" : `${u.desa} / ${u.kecamatan}`}`;
+          `Role: ${u.rawRole || u.role} • Wilayah: ${isFull ? "Semua Kecamatan & Desa" : `${u.desa} / ${u.kecamatan}`}`;
 
         applyRegionalRestrictionsToForms();
       } else {
@@ -1588,6 +1596,20 @@
       renderLogsTable();
     }
 
+    function prefillPaguInputsForVillage(kec, desa) {
+      const v = state.villages.find(
+        x => x.kecamatan.toLowerCase() === String(kec || "").trim().toLowerCase() &&
+             x.desa.toLowerCase() === String(desa || "").trim().toLowerCase()
+      );
+      POS_CONFIG.forEach(p => {
+        const inp = document.getElementById("pagu_" + p.key);
+        if (!inp) return;
+        const val = v && v.pagu ? Number(v.pagu[p.key] || 0) : 0;
+        inp.value = val ? Math.round(val).toLocaleString("id-ID") : "";
+      });
+      updatePaguFormTotal();
+    }
+
     function applyRegionalRestrictionsToForms() {
       const u = state.session;
       if (!u) return;
@@ -1596,19 +1618,22 @@
       const paguKec = document.getElementById("paguKecamatan");
       const paguDesa = document.getElementById("paguDesa");
 
-      if (u.role === "bendahara_desa") {
-        if (u.kecamatan) {
+      const isFull = u.role === "admin_pmd" || (isAllScope(u.kecamatan) && isAllScope(u.desa));
+
+      if (!isFull) {
+        if (!isAllScope(u.kecamatan)) {
           cairKec.value = u.kecamatan;
           cairKec.disabled = true;
           paguKec.value = u.kecamatan;
           paguKec.readOnly = true;
         }
         populateCairDesaOptions();
-        if (u.desa) {
+        if (!isAllScope(u.desa)) {
           cairDesa.value = u.desa;
           cairDesa.disabled = true;
           paguDesa.value = u.desa;
           paguDesa.readOnly = true;
+          prefillPaguInputsForVillage(u.kecamatan, u.desa);
         }
       } else {
         cairKec.disabled = false;
@@ -1802,7 +1827,7 @@
         silpaReal,
         paguByPos,
         realByPos,
-        perKec: Object.values(perKec).sort((a, b) => b.realisasi - a.realisasi)
+        perKec: Object.values(perKec).sort((a, b) => b.pagu - a.pagu)
       };
     }
 
@@ -1964,13 +1989,13 @@
       }).join("");
 
       const kecListEl = document.getElementById("kecProgressList");
-      kecListEl.innerHTML = agg.perKec.slice(0, 12).map(k => {
+      kecListEl.innerHTML = agg.perKec.map(k => {
         const pct = k.pagu > 0 ? Math.min(100, (k.realisasi / k.pagu) * 100) : 0;
         return `
           <div>
             <div class="bar-item-head tabular">
-              <strong>${escapeHtml(k.kecamatan)} <span style="font-weight:400;color:var(--ink-muted);">(${k.desaCount} desa)</span></strong>
-              <span>${formatShortRupiah(k.realisasi)} / ${formatShortRupiah(k.pagu)} (${pct.toFixed(1)}%)</span>
+              <strong>${escapeHtml(k.kecamatan)} <span style="font-weight:400;color:var(--ink-muted);">(${k.desaCount} desa • Pagu ${formatShortRupiah(k.pagu)})</span></strong>
+              <span>${formatShortRupiah(k.realisasi)} (${pct.toFixed(1)}%)</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill ${pct < 40 ? "crimson" : ""}" style="width:${pct}%"></div>
@@ -2047,10 +2072,10 @@
       const u = state.session;
       let logs = state.logs.slice();
 
-      if (u && u.role === "bendahara_desa") {
+      if (u && u.role !== "admin_pmd" && !isAllScope(u.kecamatan) && !isAllScope(u.desa)) {
         logs = logs.filter(l =>
-          (!u.kecamatan || l.kecamatan.toLowerCase() === u.kecamatan.toLowerCase()) &&
-          (!u.desa || l.desa.toLowerCase() === u.desa.toLowerCase())
+          l.kecamatan.toLowerCase() === u.kecamatan.toLowerCase() &&
+          l.desa.toLowerCase() === u.desa.toLowerCase()
         );
       }
 
@@ -2154,7 +2179,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Realisasi_Keuangan_Desa_Sikka.csv";
+      a.download = "Realisasi_Keuangan_Desa_Sikka_2026.csv";
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -2217,6 +2242,13 @@
         document.getElementById("subpanelPencairan").classList.add("hidden");
         document.getElementById("subtabPaguBtn").className = "btn btn-primary";
         document.getElementById("subtabPencairanBtn").className = "btn btn-secondary";
+      });
+
+      document.getElementById("paguDesa").addEventListener("change", () => {
+        prefillPaguInputsForVillage(
+          document.getElementById("paguKecamatan").value,
+          document.getElementById("paguDesa").value
+        );
       });
 
       document.getElementById("filterKecamatan").addEventListener("change", e => {
