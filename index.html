@@ -6,26 +6,32 @@
   <title>Dashboard Realisasi Keuangan Desa — Kabupaten Sikka</title>
   <style>
     :root {
-      --bg-canvas: #f3f4f1;
+      --bg-shell: #f6f7fb;
       --bg-surface: #ffffff;
-      --bg-subtle: #f7f8f5;
-      --bg-sage-soft: #e7efe9;
-      --bg-sage-mid: #d7e5db;
-      --ink-primary: #18221d;
-      --ink-secondary: #5c6962;
-      --ink-muted: #86938c;
-      --forest-dark: #1d3829;
-      --forest-main: #2d533e;
-      --forest-hover: #234231;
-      --crimson: #dc2646;
-      --crimson-soft: #fde8ec;
-      --amber: #b45309;
+      --bg-soft: #f1f3f9;
+      --indigo-rail: #2d239a;
+      --indigo-dark: #251b85;
+      --indigo-card: #1d1668;
+      --indigo-card-2: #281e8c;
+      --hero-orange: #ffab40;
+      --hero-orange-soft: #fff4e4;
+      --ink-primary: #171923;
+      --ink-secondary: #5a6275;
+      --ink-muted: #8b93a6;
+      --mint: #16a38a;
+      --mint-soft: #dcfce7;
+      --amber: #f59e0b;
       --amber-soft: #fef3c7;
-      --border-soft: #e4e8e3;
-      --radius-card: 22px;
-      --radius-sm: 14px;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --border-soft: #e6e9f2;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
       --radius-pill: 999px;
-      --shadow-card: 0 4px 20px rgba(24, 34, 29, 0.03);
+      --shadow-soft: 0 6px 24px rgba(23, 25, 35, 0.04);
     }
 
     * {
@@ -36,7 +42,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-canvas);
+      background: #e9ecf5;
       color: var(--ink-primary);
       line-height: 1.45;
       min-height: 100vh;
@@ -46,47 +52,51 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-      padding: 18px;
-      gap: 20px;
-      max-width: 1520px;
-      margin: 0 auto;
+    .hidden {
+      display: none !important;
     }
 
-    .left-rail {
-      width: 68px;
-      flex-shrink: 0;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
+    /* Outer App Frame */
+    .app-outer {
+      max-width: 1480px;
+      margin: 14px auto;
+      background: var(--bg-shell);
       border-radius: 28px;
-      padding: 16px 10px;
+      box-shadow: 0 18px 48px rgba(29, 22, 104, 0.10);
+      display: flex;
+      min-height: calc(100vh - 28px);
+      overflow: hidden;
+      border: 1px solid #dfe3ef;
+    }
+
+    /* Left Indigo Icon Rail */
+    .left-rail {
+      width: 72px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #3227a8 0%, #241b84 100%);
+      padding: 18px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      position: sticky;
-      top: 18px;
-      height: calc(100vh - 36px);
-      box-shadow: var(--shadow-card);
-      z-index: 30;
+      color: rgba(255, 255, 255, 0.78);
     }
 
-    .rail-brand {
+    .rail-logo-btn {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
-      background: var(--bg-sage-soft);
-      color: var(--forest-main);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
       display: grid;
       place-items: center;
+      cursor: pointer;
       font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.5px;
+      font-size: 13px;
     }
 
-    .rail-group {
+    .rail-nav {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -96,14 +106,14 @@
     .rail-btn {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
+      border-radius: 14px;
       border: none;
       background: transparent;
-      color: var(--ink-secondary);
-      cursor: pointer;
+      color: rgba(255, 255, 255, 0.72);
       display: grid;
       place-items: center;
-      transition: all 0.18s ease;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
 
     .rail-btn svg {
@@ -117,536 +127,714 @@
     }
 
     .rail-btn:hover {
-      background: var(--bg-subtle);
-      color: var(--forest-main);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
     }
 
     .rail-btn.active {
-      background: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.20);
       color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
     }
 
-    .rail-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--forest-main);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-      border: 2px solid var(--bg-sage-soft);
-      cursor: pointer;
+    .rail-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
     }
 
-    .main-area {
+    /* Main Content Canvas */
+    .main-canvas {
       flex: 1;
       min-width: 0;
+      padding: 22px 26px 28px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    .topbar {
+    .top-utility-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      padding: 4px 2px;
     }
 
-    .topbar-left {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .topbar-title-row {
+    .top-badges {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .topbar-title {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-      color: var(--ink-primary);
-    }
-
-    .pill-badge {
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
       font-size: 12px;
-      font-weight: 600;
-      background: var(--bg-sage-soft);
-      color: var(--forest-main);
-    }
-
-    .topbar-sub {
-      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--bg-surface);
       color: var(--ink-secondary);
+      border: 1px solid var(--border-soft);
     }
 
-    .topbar-right {
+    .badge.indigo {
+      background: var(--violet-soft);
+      color: var(--indigo-rail);
+      border-color: transparent;
+    }
+
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .search-box {
+    .search-pill {
       display: flex;
       align-items: center;
+      gap: 8px;
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-pill);
-      padding: 6px 8px 6px 16px;
-      width: 265px;
-      box-shadow: var(--shadow-card);
+      padding: 6px 14px;
+      min-width: 230px;
     }
 
-    .search-box input {
+    .search-pill input {
       border: none;
       outline: none;
       background: transparent;
-      width: 100%;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink-primary);
-    }
-
-    .search-box input::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .search-icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      background: var(--ink-primary);
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 100%;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 10px 18px;
+      gap: 6px;
+      padding: 9px 15px;
       border-radius: var(--radius-pill);
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn-primary {
-      background: var(--forest-main);
+    .btn-indigo {
+      background: var(--indigo-rail);
       color: #ffffff;
     }
 
-    .btn-primary:hover {
-      background: var(--forest-hover);
+    .btn-indigo:hover {
+      background: var(--indigo-dark);
     }
 
-    .btn-secondary {
+    .btn-orange {
+      background: var(--hero-orange);
+      color: #1c1917;
+    }
+
+    .btn-light {
       background: var(--bg-surface);
       color: var(--ink-primary);
       border-color: var(--border-soft);
     }
 
-    .btn-secondary:hover {
-      background: var(--bg-subtle);
+    .btn-light:hover {
+      background: var(--bg-soft);
     }
 
-    .btn-crimson {
-      background: var(--crimson);
+    .btn-rose {
+      background: var(--rose);
       color: #ffffff;
     }
 
     .btn-sm {
       padding: 6px 12px;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
-    .filter-card {
+    /* Filter Bar */
+    .filter-strip {
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
-      border-radius: var(--radius-card);
-      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       gap: 12px;
       flex-wrap: wrap;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-soft);
     }
 
-    .filter-item {
+    .filter-col {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      min-width: 170px;
       flex: 1;
+      min-width: 165px;
     }
 
-    .filter-item label {
+    .filter-col label {
       font-size: 11px;
       font-weight: 700;
+      color: var(--ink-muted);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      color: var(--ink-muted);
     }
 
     .control {
       width: 100%;
-      padding: 9px 13px;
+      padding: 8px 12px;
       border-radius: 12px;
       border: 1px solid var(--border-soft);
-      background: var(--bg-subtle);
+      background: var(--bg-shell);
       color: var(--ink-primary);
-      font-size: 13.5px;
+      font-size: 13px;
       outline: none;
     }
 
     .control:focus {
-      border-color: var(--forest-main);
+      border-color: var(--indigo-rail);
       background: #ffffff;
     }
 
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-card);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-card);
+    /* Top Bento Row: Hero Orange Card + Right Panel */
+    .top-bento {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
     }
 
-    .banner-card {
+    .hero-banner {
+      background: linear-gradient(120deg, #ffae42 0%, #ffa02e 100%);
+      border-radius: var(--radius-xl);
+      padding: 26px 28px;
+      color: var(--ink-primary);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 22px 26px;
+      gap: 18px;
+      box-shadow: 0 10px 26px rgba(255, 160, 46, 0.22);
+      min-height: 196px;
     }
 
-    .banner-label {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-
-    .banner-amount {
-      font-size: 32px;
+    .hero-title {
+      font-size: 30px;
       font-weight: 800;
-      letter-spacing: -0.8px;
-      color: var(--ink-primary);
+      line-height: 1.15;
+      letter-spacing: -0.6px;
+      color: #161822;
+      margin-bottom: 10px;
     }
 
-    .banner-meta {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      margin-top: 4px;
+    .hero-desc {
+      font-size: 13.5px;
+      color: #2b2927;
+      max-width: 430px;
+      margin-bottom: 12px;
     }
 
-    .pos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
+    .hero-pagu-line {
+      font-size: 13px;
+      font-weight: 800;
+      color: #161822;
+      background: rgba(255, 255, 255, 0.55);
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 12px;
     }
 
-    .pos-card {
-      border-radius: 22px;
-      padding: 20px 22px;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border-soft);
+    .hero-graphic {
+      width: 148px;
+      height: 128px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 18px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 158px;
-      transition: transform 0.16s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
     }
 
-    .pos-card:hover {
-      transform: translateY(-2px);
+    .hero-bubble-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
-    .pos-card.featured-green {
-      background: linear-gradient(135deg, #2b533e 0%, #3d6b52 55%, #234433 100%);
-      color: #ffffff;
-      border: none;
+    .hero-bubble {
+      height: 14px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
     }
 
-    .pos-card.featured-dark {
-      background: linear-gradient(135deg, #16221c 0%, #23332b 65%, #121b16 100%);
-      color: #ffffff;
-      border: none;
+    .hero-bubble.filled {
+      background: var(--indigo-rail);
+      border-color: var(--indigo-rail);
     }
 
-    .pos-card.standard {
+    .hero-bar-accent {
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff5a5f 0%, #ffab40 100%);
+    }
+
+    .right-panel-card {
       background: var(--bg-surface);
-      color: var(--ink-primary);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .pos-top {
+    .section-heading-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .pos-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      color: inherit;
-    }
-
-    .pos-card.standard .pos-badge {
-      background: var(--bg-sage-soft);
-      color: var(--forest-main);
-    }
-
-    .pos-name {
+    .section-heading {
       font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .pos-sub {
-      font-size: 12px;
-      opacity: 0.78;
-    }
-
-    .pos-amount {
-      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-top: 10px;
+      color: var(--ink-primary);
+      letter-spacing: -0.2px;
     }
 
-    .pos-foot {
+    .link-action {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .link-action:hover {
+      color: var(--indigo-rail);
+    }
+
+    .agenda-list {
       display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      opacity: 0.85;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(130, 145, 136, 0.28);
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .kpi-grid {
+    .agenda-item {
+      background: var(--bg-shell);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .agenda-item.clickable {
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .agenda-item.clickable:hover {
+      border-color: var(--indigo-rail);
+      transform: translateY(-1px);
+    }
+
+    .agenda-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .agenda-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--amber-soft);
+      color: #c2410c;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    .agenda-icon.rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .agenda-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .agenda-sub {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .tag-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--amber-soft);
+      color: #b45309;
+      flex-shrink: 0;
+    }
+
+    .tag-pill.rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    /* Ringkasan Data: 4 Cards */
+    .summary-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
-    .kpi-card {
+    .summary-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sq-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .sq-icon.violet { background: var(--violet-soft); color: var(--violet); }
+    .sq-icon.amber { background: var(--amber-soft); color: #d97706; }
+    .sq-icon.mint { background: var(--mint-soft); color: #0f766e; }
+    .sq-icon.rose { background: var(--rose-soft); color: var(--rose); }
+
+    .summary-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .summary-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-secondary);
+    }
+
+    .summary-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: #e8ecf5;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    /* Bottom Bento: Akses Cepat (Left) + Dark Statistik Card (Right) */
+    .bottom-bento {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 18px;
+    }
+
+    .quick-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .quick-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      box-shadow: var(--shadow-soft);
+      text-align: left;
+    }
+
+    .quick-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--indigo-rail);
+    }
+
+    .quick-tile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .quick-tile-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .quick-chip {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quick-chip.amber { background: var(--amber-soft); color: #b45309; }
+    .quick-chip.mint { background: var(--mint-soft); color: #0f766e; }
+    .quick-chip.indigo { background: var(--indigo-rail); color: #ffffff; }
+    .quick-chip.rose { background: var(--rose-soft); color: var(--rose); }
+
+    /* Dark Indigo Analytics Card */
+    .dark-stats-card {
+      background: linear-gradient(135deg, #251b84 0%, #16114d 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: 0 12px 28px rgba(22, 17, 77, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dark-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
     }
 
-    .kpi-card.highlight-green {
-      background: linear-gradient(125deg, #284f3b 0%, #3a6850 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .kpi-card.highlight-green .kpi-label,
-    .kpi-card.highlight-green .kpi-hint {
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    .kpi-label {
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      font-weight: 600;
-    }
-
-    .kpi-value {
-      font-size: 23px;
+    .dark-title {
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      margin: 4px 0 2px;
+      color: #ffffff;
     }
 
-    .kpi-hint {
-      font-size: 11.5px;
-      color: var(--ink-muted);
+    .dark-select {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
     }
 
-    .kpi-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--bg-sage-soft);
-      color: var(--forest-main);
+    .dark-select option {
+      color: #171923;
+      background: #ffffff;
+    }
+
+    .dark-body {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.95fr;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+    }
+
+    .stat-metric-row:last-child {
+      border-bottom: none;
+    }
+
+    .stat-metric-lbl {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .stat-metric-val {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #ffffff;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      margin: 0 auto;
       display: grid;
       place-items: center;
-      font-weight: 700;
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .donut-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .donut-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .legend-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .kpi-card.highlight-green .kpi-icon {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-    }
-
-    .analytics-grid {
+    /* Breakdown Panels */
+    .two-col-card-grid {
       display: grid;
-      grid-template-columns: 1.45fr 0.9fr 0.75fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
-    .card-header-row {
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .bar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    /* Operator Card at Bottom (hidden unless logged in) */
+    .operator-bottom-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .op-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .op-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--indigo-rail);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .op-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .mini-stats-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .mini-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 11px 14px;
-    }
-
-    .mini-box-label {
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-    }
-
-    .mini-box-val {
-      font-size: 17px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .legend-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-top: 8px;
-    }
-
-    .legend-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 5px;
-    }
-
-    .gauge-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 0;
-    }
-
-    .gauge-pct {
-      font-size: 28px;
-      font-weight: 800;
-      margin-top: -34px;
-      color: var(--ink-primary);
-    }
-
-    .gauge-sub {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      margin-top: 4px;
-    }
-
-    .operator-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-    }
-
-    .avatar-lg {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: var(--bg-sage-soft);
-      color: var(--forest-main);
-      font-size: 18px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin: 6px auto 10px;
-    }
-
-    .operator-name {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .operator-email {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      margin-bottom: 8px;
-    }
-
-    .operator-stats {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      border-top: 1px solid var(--border-soft);
-      padding-top: 12px;
-      margin-top: 10px;
-    }
-
-    .op-stat-num {
+    .op-stat-val {
       font-size: 15px;
       font-weight: 800;
     }
@@ -656,126 +844,99 @@
       color: var(--ink-muted);
     }
 
-    .bar-list {
+    /* Pos Grid & Tables */
+    .pos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .pos-item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
-      gap: 11px;
-    }
-
-    .bar-item-head {
-      display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
-      margin-bottom: 4px;
-      gap: 8px;
-    }
-
-    .bar-track {
-      height: 9px;
-      background: var(--bg-sage-soft);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--forest-main);
-      border-radius: var(--radius-pill);
-      transition: width 0.3s ease;
-    }
-
-    .bar-fill.crimson {
-      background: var(--crimson);
+      gap: 10px;
     }
 
     .table-wrap {
       overflow-x: auto;
-      border-radius: 16px;
+      border-radius: 14px;
       border: 1px solid var(--border-soft);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
       background: #ffffff;
     }
 
     th {
-      background: var(--bg-subtle);
+      background: var(--bg-shell);
       color: var(--ink-secondary);
       font-weight: 700;
       text-align: left;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border-soft);
       white-space: nowrap;
     }
 
     td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #eff2ee;
+      padding: 9px 12px;
+      border-bottom: 1px solid #eef1f7;
       white-space: nowrap;
     }
 
     tr.clickable-row {
       cursor: pointer;
-      transition: background 0.14s ease;
     }
 
     tr.clickable-row:hover td {
-      background: var(--bg-sage-soft);
+      background: var(--violet-soft);
     }
 
     .num-right {
       text-align: right;
     }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
     .form-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
 
     .pos-input-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 12px;
-      margin: 14px 0 18px;
+      margin: 14px 0;
     }
 
     .pos-input-box {
-      background: var(--bg-subtle);
+      background: var(--bg-shell);
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 11px;
     }
 
     .pos-input-box label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--ink-primary);
+      margin-bottom: 5px;
     }
 
-    .subtabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
+    /* Overlay & Modal */
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(243, 244, 241, 0.75);
-      backdrop-filter: blur(3px);
+      background: rgba(246, 247, 251, 0.78);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -786,23 +947,24 @@
       display: flex;
     }
 
-    .spinner-box {
+    .loading-box {
       background: #ffffff;
       border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 18px 24px;
+      border-radius: 16px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 600;
-      box-shadow: var(--shadow-card);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-soft);
     }
 
     .spinner {
-      width: 22px;
-      height: 22px;
-      border: 3px solid var(--bg-sage-mid);
-      border-top-color: var(--forest-main);
+      width: 20px;
+      height: 20px;
+      border: 3px solid var(--violet-soft);
+      border-top-color: var(--indigo-rail);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -813,17 +975,17 @@
 
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--ink-primary);
+      bottom: 20px;
+      right: 20px;
+      background: var(--indigo-card);
       color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
       z-index: 100;
       display: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
     }
 
     .toast.show {
@@ -833,7 +995,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 34, 29, 0.45);
+      background: rgba(23, 25, 35, 0.48);
       display: none;
       align-items: center;
       justify-content: center;
@@ -847,90 +1009,74 @@
 
     .modal-panel {
       background: #ffffff;
-      border-radius: 24px;
+      border-radius: 22px;
       max-width: 820px;
       width: 100%;
-      max-height: 88vh;
+      max-height: 86vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 22px;
       border: 1px solid var(--border-soft);
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 1120px) {
-      .kpi-grid {
+    @media (max-width: 1140px) {
+      .top-bento, .bottom-bento, .two-col-card-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-grid-4 {
         grid-template-columns: repeat(2, 1fr);
       }
-      .analytics-grid {
+      .dark-body {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 780px) {
-      .app-shell {
+      .app-outer {
+        margin: 0;
+        border-radius: 0;
         flex-direction: column;
-        padding: 12px;
-        padding-bottom: 82px;
+        padding-bottom: 74px;
       }
       .left-rail {
         position: fixed;
-        bottom: 10px;
-        left: 12px;
-        right: 12px;
-        top: auto;
-        width: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
         height: 60px;
         flex-direction: row;
-        border-radius: 999px;
         padding: 6px 14px;
+        z-index: 50;
       }
-      .rail-brand, .rail-avatar {
-        width: 38px;
-        height: 38px;
-        font-size: 12px;
-      }
-      .rail-group {
+      .rail-nav, .rail-bottom {
         flex-direction: row;
         gap: 6px;
       }
-      .rail-btn {
-        width: 38px;
-        height: 38px;
+      .rail-logo-btn {
+        display: none;
       }
-      .search-box {
-        width: 100%;
+      .main-canvas {
+        padding: 16px;
       }
-      .form-grid-2, .form-grid-3 {
+      .summary-grid-4, .quick-grid-2, .form-grid-3 {
         grid-template-columns: 1fr;
       }
-      .banner-amount {
-        font-size: 25px;
+      .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
     @media print {
-      body {
-        background: #ffffff;
-      }
-      .left-rail, .topbar-right, .filter-card, .no-print, .subtabs {
-        display: none !important;
-      }
-      .app-shell {
-        padding: 0;
-      }
-      .card, .kpi-card {
-        box-shadow: none;
-        break-inside: avoid;
-      }
+      body { background: #ffffff; }
+      .app-outer { box-shadow: none; margin: 0; border: none; }
+      .left-rail, .top-actions, .filter-strip, .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="loading-overlay" id="loadingOverlay">
-    <div class="spinner-box">
+    <div class="loading-box">
       <div class="spinner"></div>
       <span id="loadingText">Menyinkronkan data keuangan desa...</span>
     </div>
@@ -938,241 +1084,370 @@
 
   <div class="toast" id="toastBox"></div>
 
-  <div class="app-shell">
+  <div class="app-outer">
+    <!-- Sidebar Vertikal Indigo -->
     <aside class="left-rail no-print" aria-label="Navigasi Utama">
-      <div class="rail-brand" title="Keuangan Desa Sikka">SK</div>
+      <button class="rail-logo-btn" id="railBrandBtn" title="Keuangan Desa Sikka">SK</button>
 
-      <div class="rail-group">
-        <button class="rail-btn active" id="navOverview" data-section="overview" title="Ringkasan & Analitik">
+      <nav class="rail-nav">
+        <button class="rail-btn active" id="navOverview" data-section="overview" title="Ringkasan">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
         </button>
         <button class="rail-btn" id="navPos" data-section="pos" title="12 Pos Dana & SILPA">
           <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>
         </button>
-        <button class="rail-btn" id="navTable" data-section="table" title="Tabel Rekap Desa & Kecamatan">
+        <button class="rail-btn" id="navTable" data-section="table" title="Tabel Rekap Desa">
           <svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M10 19V9"/><path d="M16 19V13"/><path d="M22 19V7"/></svg>
         </button>
-        <button class="rail-btn" id="navInput" data-section="input" title="Input Pagu & Pencairan (Operator)">
+        <button class="rail-btn" id="navInput" data-section="input" title="Input Pagu & Pencairan">
           <svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
         </button>
-      </div>
+      </nav>
 
-      <button class="rail-avatar" id="railUserBtn" title="Akun & Login Operator">SK</button>
+      <div class="rail-bottom">
+        <button class="rail-btn" id="railUserBtn" title="Akun / Login Operator">
+          <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button class="rail-btn hidden" id="railLogoutBtn" title="Logout Operator">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
     </aside>
 
-    <main class="main-area">
-      <header class="topbar">
-        <div class="topbar-left">
-          <div class="topbar-title-row">
-            <h1 class="topbar-title" id="pageGreeting">Keuangan Desa Sikka</h1>
-            <span class="pill-badge" id="syncBadge">Update: --/--/---- --:--</span>
-            <span class="pill-badge" id="roleBadge">Mode Publik</span>
-          </div>
-          <p class="topbar-sub" id="pageSubtitle">Pantau pagu, SILPA, dan realisasi pencairan dana desa sesuai Permendagri No. 20 Tahun 2018.</p>
+    <!-- Area Konten Utama -->
+    <main class="main-canvas">
+      <div class="top-utility-bar no-print">
+        <div class="top-badges">
+          <span class="badge indigo" id="roleBadge">Mode Publik</span>
+          <span class="badge tabular" id="syncBadge">Update: --/--/---- --:--</span>
+          <span class="badge tabular" id="scopeBadge">Kabupaten Sikka</span>
         </div>
 
-        <div class="topbar-right no-print">
-          <div class="search-box">
+        <div class="top-actions">
+          <div class="search-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b93a6" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
             <input type="text" id="searchInput" placeholder="Cari desa atau kecamatan..." />
-            <button class="search-icon-btn" id="searchBtn" title="Cari">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            </button>
           </div>
-          <button class="btn btn-secondary" id="syncBtn">Sync Data</button>
-          <button class="btn btn-primary" id="quickInputBtn">+ Pencairan</button>
+          <button class="btn btn-light" id="syncBtn">Sync</button>
+          <button class="btn btn-indigo" id="quickInputBtn">+ Pencairan</button>
         </div>
-      </header>
+      </div>
 
-      <section class="filter-card no-print">
-        <div class="filter-item">
+      <!-- Filter Wilayah & Kelompok Dana -->
+      <section class="filter-strip no-print">
+        <div class="filter-col">
           <label for="filterKecamatan">Kecamatan</label>
           <select class="control" id="filterKecamatan">
             <option value="">Semua Kecamatan</option>
           </select>
         </div>
-        <div class="filter-item">
+        <div class="filter-col">
           <label for="filterDesa">Desa</label>
           <select class="control" id="filterDesa">
             <option value="">Semua Desa</option>
           </select>
         </div>
-        <div class="filter-item">
+        <div class="filter-col">
           <label for="filterKelompok">Kelompok Dana</label>
           <select class="control" id="filterKelompok">
             <option value="ALL">Semua Dana (Murni + SILPA)</option>
-            <option value="MURNI">Dana Murni Saja (6 Pos)</option>
-            <option value="SILPA">Dana SILPA Saja (6 Pos)</option>
+            <option value="MURNI">Dana Murni (6 Pos)</option>
+            <option value="SILPA">Dana SILPA (6 Pos)</option>
           </select>
         </div>
-        <div style="display:flex;gap:8px;align-items:flex-end;">
-          <button class="btn btn-secondary" id="resetFilterBtn">Reset</button>
-          <button class="btn btn-secondary" id="exportCsvBtn">Unduh CSV</button>
-          <button class="btn btn-secondary" onclick="window.print()">Cetak PDF</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-light" id="resetFilterBtn">Reset</button>
+          <button class="btn btn-light" id="exportCsvBtn">CSV</button>
+          <button class="btn btn-light" onclick="window.print()">PDF</button>
         </div>
       </section>
 
-      <section id="sectionOverview" class="section-block" style="display:flex;flex-direction:column;gap:18px;">
-        <div class="card banner-card">
+      <!-- SECTION 1: RINGKASAN DASHBOARD -->
+      <section id="sectionOverview" style="display:flex;flex-direction:column;gap:18px;">
+        <!-- Baris Atas: Hero Banner Oranye + Panel Samping -->
+        <div class="top-bento">
+          <div class="hero-banner">
+            <div>
+              <h1 class="hero-title" id="heroGreeting">Selamat datang,<br/>Keuangan Desa Sikka!</h1>
+              <p class="hero-desc">
+                Pantau pagu, SILPA, dan realisasi pencairan dana desa secara real-time sesuai Permendagri No. 20 Tahun 2018.
+              </p>
+              <div class="hero-pagu-line tabular" id="heroPaguSummary">
+                Pagu Aktif: Rp 0 • Realisasi: Rp 0
+              </div>
+            </div>
+
+            <div class="hero-graphic" aria-hidden="true">
+              <div class="hero-bubble-grid">
+                <span class="hero-bubble"></span><span class="hero-bubble"></span><span class="hero-bubble"></span><span class="hero-bubble"></span>
+                <span class="hero-bubble"></span><span class="hero-bubble"></span><span class="hero-bubble"></span><span class="hero-bubble"></span>
+                <span class="hero-bubble"></span><span class="hero-bubble filled"></span><span class="hero-bubble filled"></span><span class="hero-bubble"></span>
+                <span class="hero-bubble"></span><span class="hero-bubble"></span><span class="hero-bubble"></span><span class="hero-bubble"></span>
+              </div>
+              <div class="hero-bar-accent"></div>
+            </div>
+          </div>
+
+          <div class="right-panel-card">
+            <div class="section-heading-row">
+              <span class="section-heading" id="rightPanelTitle">Serapan Terendah (0%)</span>
+              <button class="link-action" id="seeAllLogsBtn">Lihat tabel</button>
+            </div>
+            <div class="agenda-list" id="recentLogsList"></div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Data: 4 Kartu Ber-Progress Bar -->
+        <div>
+          <div class="section-heading-row">
+            <span class="section-heading">Ringkasan Data</span>
+            <span style="font-size:12px;color:var(--ink-muted);" id="summarySubNote">181 Desa • 20 Kecamatan</span>
+          </div>
+
+          <div class="summary-grid-4">
+            <div class="summary-card">
+              <div class="summary-top">
+                <div class="sq-icon violet">DS</div>
+                <div>
+                  <div class="summary-label">Desa Terdata</div>
+                  <div class="summary-val tabular" id="sumDesaVal">0 desa</div>
+                </div>
+              </div>
+              <div>
+                <div class="summary-foot tabular">
+                  <span id="sumKecText">0 kecamatan</span>
+                  <span>100%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:100%;background:var(--indigo-rail);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-top">
+                <div class="sq-icon amber">PG</div>
+                <div>
+                  <div class="summary-label">Total Pagu</div>
+                  <div class="summary-val tabular" id="sumPaguVal">Rp 0</div>
+                </div>
+              </div>
+              <div>
+                <div class="summary-foot tabular">
+                  <span>12 Pos Anggaran</span>
+                  <span id="sumPaguShort">Rp 0</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:100%;background:var(--amber);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-top">
+                <div class="sq-icon mint">RL</div>
+                <div>
+                  <div class="summary-label">Realisasi Cair</div>
+                  <div class="summary-val tabular" id="sumRealVal">Rp 0</div>
+                </div>
+              </div>
+              <div>
+                <div class="summary-foot tabular">
+                  <span>terserap</span>
+                  <span id="sumRealPct">0,0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="sumRealBar" style="width:0%;background:var(--mint);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-top">
+                <div class="sq-icon rose">SP</div>
+                <div>
+                  <div class="summary-label">Sisa Pagu</div>
+                  <div class="summary-val tabular" id="sumSisaVal">Rp 0</div>
+                </div>
+              </div>
+              <div>
+                <div class="summary-foot tabular">
+                  <span>tersedia</span>
+                  <span id="sumSisaPct">100,0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="sumSisaBar" style="width:100%;background:var(--rose);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Baris Bawah: Akses Cepat + Kartu Gelap Statistik Penyerapan -->
+        <div class="bottom-bento">
           <div>
-            <div class="banner-label">Total Pagu Dana Desa (Akumulasi Cakupan Aktif)</div>
-            <div class="banner-amount tabular" id="bannerTotalPagu">Rp 0</div>
-            <div class="banner-meta tabular" id="bannerMeta">Realisasi: Rp 0 • Sisa Pagu: Rp 0</div>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
-            <button class="btn btn-primary" id="bannerToInputBtn">+ Input Pagu / Pencairan</button>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Total Desa Terdata</div>
-              <div class="kpi-value tabular" id="kpiTotalDesa">0</div>
-              <div class="kpi-hint" id="kpiKecHint">0 Kecamatan</div>
+            <div class="section-heading-row">
+              <span class="section-heading">Akses Cepat</span>
             </div>
-            <div class="kpi-icon">DS</div>
-          </div>
+            <div class="quick-grid-2">
+              <button class="quick-tile" id="qaPencairan">
+                <div class="quick-tile-left">
+                  <span class="sq-icon violet" style="width:32px;height:32px;font-size:11px;">+</span>
+                  <span class="quick-tile-title">Input Pencairan</span>
+                </div>
+                <span class="quick-chip amber tabular" id="qaTxCount">0 log</span>
+              </button>
 
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Total Pagu Anggaran</div>
-              <div class="kpi-value tabular" id="kpiPaguShort">Rp 0</div>
-              <div class="kpi-hint tabular" id="kpiPaguFull">Rp 0</div>
+              <button class="quick-tile" id="qaPagu">
+                <div class="quick-tile-left">
+                  <span class="sq-icon amber" style="width:32px;height:32px;font-size:11px;">PG</span>
+                  <span class="quick-tile-title">Input / Update Pagu</span>
+                </div>
+                <span class="quick-chip mint">12 pos</span>
+              </button>
+
+              <button class="quick-tile" id="qaTabel">
+                <div class="quick-tile-left">
+                  <span class="sq-icon mint" style="width:32px;height:32px;font-size:11px;">TB</span>
+                  <span class="quick-tile-title">Rekap per Desa</span>
+                </div>
+                <span class="quick-chip rose tabular" id="qaDesaCount">0</span>
+              </button>
+
+              <button class="quick-tile" id="qaPos">
+                <div class="quick-tile-left">
+                  <span class="sq-icon rose" style="width:32px;height:32px;font-size:11px;">DN</span>
+                  <span class="quick-tile-title">Rincian 12 Dana</span>
+                </div>
+                <span class="quick-chip indigo">SILPA</span>
+              </button>
             </div>
-            <div class="kpi-icon">PG</div>
           </div>
 
-          <div class="kpi-card highlight-green">
-            <div>
-              <div class="kpi-label">Total Realisasi Pencairan</div>
-              <div class="kpi-value tabular" id="kpiRealShort">Rp 0</div>
-              <div class="kpi-hint tabular" id="kpiRealFull">Rp 0</div>
+          <div>
+            <div class="section-heading-row">
+              <span class="section-heading">Statistik Penyerapan</span>
             </div>
-            <div class="kpi-icon">RL</div>
-          </div>
-
-          <div class="kpi-card">
-            <div>
-              <div class="kpi-label">Rasio Penyerapan</div>
-              <div class="kpi-value tabular" id="kpiRatio">0,00%</div>
-              <div class="kpi-hint tabular" id="kpiSisaHint">Sisa: Rp 0</div>
-            </div>
-            <div class="kpi-icon">%</div>
-          </div>
-        </div>
-
-        <div class="analytics-grid">
-          <div class="card">
-            <div class="card-header-row">
-              <div>
-                <span class="card-title">Pagu vs Realisasi per Sumber Dana</span>
-                <span class="pill-badge" style="margin-left:8px;">6 Sumber Utama</span>
+            <div class="dark-stats-card">
+              <div class="dark-header">
+                <span class="dark-title">Statistik Serapan</span>
+                <select class="dark-select" id="statSourceSelect">
+                  <option value="ALL">Semua Pos Dana</option>
+                  <option value="DDS">DDS</option>
+                  <option value="ADD">ADD</option>
+                  <option value="BKK">BKK</option>
+                  <option value="BHP">BHP</option>
+                  <option value="PADes">PADes</option>
+                  <option value="DLL">DLL</option>
+                </select>
               </div>
-              <span style="font-size:12px;color:var(--ink-muted);" id="chartScopeLabel">Kabupaten Sikka</span>
-            </div>
 
-            <div class="mini-stats-row">
-              <div class="mini-box">
-                <div class="mini-box-label">Total SILPA (Pagu / Realisasi)</div>
-                <div class="mini-box-val tabular" id="miniSilpaVal">Rp 0 / Rp 0</div>
-              </div>
-              <div class="mini-box">
-                <div class="mini-box-label">Sisa Pagu Tersedia</div>
-                <div class="mini-box-val tabular" id="miniSisaVal">Rp 0</div>
-              </div>
-            </div>
+              <div class="dark-body">
+                <div>
+                  <div class="stat-metric-row">
+                    <span class="stat-metric-lbl">Pagu</span>
+                    <span class="stat-metric-val tabular" id="darkPaguVal">Rp 0</span>
+                  </div>
+                  <div class="stat-metric-row">
+                    <span class="stat-metric-lbl">Realisasi</span>
+                    <span class="stat-metric-val tabular" id="darkRealVal">Rp 0</span>
+                  </div>
+                  <div class="stat-metric-row">
+                    <span class="stat-metric-lbl">Sisa Pagu</span>
+                    <span class="stat-metric-val tabular" id="darkSisaVal">Rp 0</span>
+                  </div>
+                </div>
 
-            <div id="multiSeriesChartContainer"></div>
+                <div class="donut-box">
+                  <svg width="138" height="138" viewBox="0 0 138 138">
+                    <circle cx="69" cy="69" r="52" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="14" />
+                    <circle id="donutRingProgress" cx="69" cy="69" r="52" fill="none" stroke="#ffab40" stroke-width="14"
+                      stroke-linecap="round" transform="rotate(-90 69 69)"
+                      stroke-dasharray="326.7" stroke-dashoffset="326.7" />
+                  </svg>
+                  <div class="donut-center">
+                    <div class="donut-num tabular" id="donutPctText">0%</div>
+                    <div class="donut-sub">serapan</div>
+                  </div>
+                </div>
 
-            <div class="legend-row">
-              <span><i class="legend-dot" style="background:var(--forest-main);"></i>Pagu Anggaran</span>
-              <span><i class="legend-dot" style="background:var(--crimson);"></i>Realisasi Pencairan</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header-row">
-              <span class="card-title">Penyerapan Anggaran</span>
-              <span class="pill-badge" id="gaugeStatusBadge">Aktif</span>
-            </div>
-            <div class="gauge-wrap">
-              <svg width="210" height="120" viewBox="0 0 210 120">
-                <path d="M 20 105 A 85 85 0 0 1 190 105" fill="none" stroke="#e6ece7" stroke-width="18" stroke-linecap="round" />
-                <path id="gaugeArc" d="M 20 105 A 85 85 0 0 1 190 105" fill="none" stroke="#2d533e" stroke-width="18" stroke-linecap="round"
-                  stroke-dasharray="267" stroke-dashoffset="267" />
-              </svg>
-              <div class="gauge-pct tabular" id="gaugePctText">0%</div>
-              <div class="gauge-sub tabular" id="gaugeSubText">0 dari 0 teralisasi</div>
-            </div>
-          </div>
-
-          <div class="card operator-card">
-            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
-              <span class="card-title" style="font-size:14px;">Sesi Operator</span>
-              <span class="pill-badge" id="sessionPill">Publik</span>
-            </div>
-            <div>
-              <div class="avatar-lg" id="opAvatar">SK</div>
-              <div class="operator-name" id="opName">Pengunjung Dashboard</div>
-              <div class="operator-email" id="opScope">Akses Baca Realisasi Desa</div>
-              <button class="btn btn-secondary btn-sm no-print" id="opAuthActionBtn">Login Operator</button>
-            </div>
-            <div class="operator-stats">
-              <div>
-                <div class="op-stat-num tabular" id="opStatDesa">0</div>
-                <div class="op-stat-lbl">Desa</div>
-              </div>
-              <div>
-                <div class="op-stat-num tabular" id="opStatPos">12</div>
-                <div class="op-stat-lbl">Pos Dana</div>
-              </div>
-              <div>
-                <div class="op-stat-num tabular" id="opStatTx">0</div>
-                <div class="op-stat-lbl">Pencairan</div>
+                <div class="legend-col" id="serapanTierLegend"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="form-grid-2">
-          <div class="card">
-            <div class="card-header-row">
-              <span class="card-title">Persentase Penyerapan per Pos Dana</span>
+        <!-- Progres per Pos & Kecamatan -->
+        <div class="two-col-card-grid">
+          <div class="surface-card">
+            <div class="section-heading-row">
+              <span class="section-heading" style="font-size:15px;">Serapan per Pos Dana (12 Pos)</span>
             </div>
-            <div class="bar-list" id="posProgressList"></div>
+            <div class="bar-stack" id="posBarsContainer"></div>
           </div>
 
-          <div class="card">
-            <div class="card-header-row">
-              <span class="card-title">Rekapitulasi Penyerapan per Kecamatan</span>
+          <div class="surface-card">
+            <div class="section-heading-row">
+              <span class="section-heading" style="font-size:15px;">Serapan per Kecamatan</span>
             </div>
-            <div class="bar-list" id="kecProgressList"></div>
+            <div class="bar-stack" id="kecBarsContainer"></div>
+          </div>
+        </div>
+
+        <!-- Kartu Sesi Operator di Paling Bawah: tersembunyi saat belum login -->
+        <div class="operator-bottom-card hidden" id="bottomOperatorCard">
+          <div class="op-left">
+            <div class="op-avatar" id="opAvatar">OP</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:14px;" id="opName">Operator</strong>
+                <span class="badge indigo" id="sessionPill">Aktif</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink-secondary);" id="opScope">-</div>
+            </div>
+          </div>
+
+          <div class="op-right">
+            <div>
+              <div class="op-stat-val tabular" id="opStatDesa">0</div>
+              <div class="op-stat-lbl">Desa</div>
+            </div>
+            <div>
+              <div class="op-stat-val tabular" id="opStatPos">12</div>
+              <div class="op-stat-lbl">Pos Dana</div>
+            </div>
+            <div>
+              <div class="op-stat-val tabular" id="opStatTx">0</div>
+              <div class="op-stat-lbl">Pencairan</div>
+            </div>
+            <button class="btn btn-rose btn-sm no-print" id="bottomLogoutBtn">Logout</button>
           </div>
         </div>
       </section>
 
-      <section id="sectionPos" class="section-block hidden" style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card banner-card">
-          <div>
-            <div class="banner-label">Struktur 6 Sumber Pendapatan Utama + 6 SILPA</div>
-            <div class="banner-amount" style="font-size:24px;">Rincian 12 Pos Anggaran & Realisasi</div>
-            <div class="banner-meta">Ringkasan pagu, realisasi, dan sisa pagu untuk masing-masing pos pada cakupan filter aktif.</div>
-          </div>
+      <!-- SECTION 2: 12 POS DANA & SILPA -->
+      <section id="sectionPos" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="surface-card">
+          <div class="section-heading">Rincian 12 Pos Anggaran & SILPA</div>
+          <p style="font-size:12.5px;color:var(--ink-secondary);margin-top:4px;">
+            6 Sumber Pendapatan Utama + 6 SILPA sesuai cakupan filter aktif.
+          </p>
         </div>
         <div class="pos-grid" id="posCardsGrid"></div>
       </section>
 
-      <section id="sectionTable" class="section-block hidden" style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card">
-          <div class="card-header-row">
+      <!-- SECTION 3: TABEL REKAP DESA -->
+      <section id="sectionTable" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="surface-card">
+          <div class="section-heading-row">
             <div>
-              <span class="card-title">Tabel Rincian Realisasi Keuangan per Desa</span>
-              <div style="font-size:12px;color:var(--ink-secondary);margin-top:2px;">Klik baris desa untuk melihat riwayat pencairan per transaksi.</div>
+              <span class="section-heading">Tabel Realisasi Keuangan per Desa</span>
+              <div style="font-size:12px;color:var(--ink-secondary);">Klik baris desa untuk melihat riwayat transaksi pencairan.</div>
             </div>
-            <span class="pill-badge tabular" id="tableRowCount">0 Desa</span>
+            <span class="badge indigo tabular" id="tableRowCount">0 Desa</span>
           </div>
           <div class="table-wrap">
-            <table id="desaTable">
+            <table>
               <thead>
                 <tr>
                   <th>No</th>
@@ -1202,14 +1477,15 @@
         </div>
       </section>
 
-      <section id="sectionInput" class="section-block hidden" style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card" id="loginPanel" style="max-width:480px;margin:10px auto;width:100%;">
-          <div class="card-header-row">
+      <!-- SECTION 4: INPUT PAGU & PENCAIRAN -->
+      <section id="sectionInput" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="surface-card" id="loginPanel" style="max-width:460px;margin:8px auto;width:100%;">
+          <div class="section-heading-row">
             <div>
-              <span class="card-title">Login Operator / Bendahara Desa</span>
-              <div style="font-size:12.5px;color:var(--ink-secondary);margin-top:3px;">Password di-hash SHA-256 di browser sebelum dikirim ke server.</div>
+              <span class="section-heading">Login Operator / Bendahara</span>
+              <div style="font-size:12px;color:var(--ink-secondary);">Password di-hash SHA-256 sebelum dikirim ke Apps Script.</div>
             </div>
-            <span class="pill-badge">SHA-256</span>
+            <span class="badge indigo">SHA-256</span>
           </div>
 
           <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
@@ -1221,32 +1497,32 @@
               <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Password</label>
               <input type="password" class="control" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan password" />
             </div>
-            <button type="submit" class="btn btn-primary" style="margin-top:6px;">Masuk ke Menu Input</button>
+            <button type="submit" class="btn btn-indigo" style="margin-top:4px;">Masuk ke Menu Input</button>
           </form>
         </div>
 
         <div id="authWorkspace" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
-          <div class="card banner-card">
+          <div class="surface-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div>
-              <div class="banner-label">Operator Aktif</div>
-              <div class="banner-amount" style="font-size:22px;" id="authUserTitle">-</div>
-              <div class="banner-meta" id="authUserMeta">-</div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">OPERATOR AKTIF</div>
+              <div style="font-size:18px;font-weight:800;" id="authUserTitle">-</div>
+              <div style="font-size:12px;color:var(--ink-secondary);" id="authUserMeta">-</div>
             </div>
-            <button class="btn btn-crimson" id="logoutBtn">Logout</button>
+            <button class="btn btn-rose" id="logoutBtn">Logout</button>
           </div>
 
-          <div class="subtabs">
-            <button class="btn btn-primary" id="subtabPencairanBtn">Sub-Menu 2B: Input Pencairan & Log</button>
-            <button class="btn btn-secondary" id="subtabPaguBtn">Sub-Menu 2A: Input / Update Pagu Anggaran</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-indigo" id="subtabPencairanBtn">Input Pencairan & Log</button>
+            <button class="btn btn-light" id="subtabPaguBtn">Input / Update Pagu</button>
           </div>
 
-          <div class="card" id="subpanelPencairan">
-            <div class="card-header-row">
-              <span class="card-title">Form Input Pencairan Dana Desa</span>
-              <span class="pill-badge tabular" id="pencairanSisaPreview">Sisa Pos: Rp 0</span>
+          <div class="surface-card" id="subpanelPencairan">
+            <div class="section-heading-row">
+              <span class="section-heading" style="font-size:15px;">Form Input Pencairan Dana</span>
+              <span class="badge indigo tabular" id="pencairanSisaPreview">Sisa Pos: Rp 0</span>
             </div>
 
-            <form id="pencairanForm" style="display:flex;flex-direction:column;gap:14px;">
+            <form id="pencairanForm" style="display:flex;flex-direction:column;gap:12px;">
               <div class="form-grid-3">
                 <div>
                   <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Kecamatan</label>
@@ -1275,18 +1551,18 @@
                 </div>
               </div>
 
-              <div class="mini-stats-row" style="grid-template-columns:repeat(3,1fr);">
-                <div class="mini-box">
-                  <div class="mini-box-label">Pagu Pos Terpilih</div>
-                  <div class="mini-box-val tabular" id="infoPosPagu">Rp 0</div>
+              <div class="summary-grid-4" style="grid-template-columns:repeat(3,1fr);">
+                <div class="summary-card" style="padding:12px 14px;">
+                  <div style="font-size:11px;color:var(--ink-muted);font-weight:700;">PAGU POS</div>
+                  <div style="font-size:15px;font-weight:800;" class="tabular" id="infoPosPagu">Rp 0</div>
                 </div>
-                <div class="mini-box">
-                  <div class="mini-box-label">Realisasi Berjalan</div>
-                  <div class="mini-box-val tabular" id="infoPosReal">Rp 0</div>
+                <div class="summary-card" style="padding:12px 14px;">
+                  <div style="font-size:11px;color:var(--ink-muted);font-weight:700;">REALISASI</div>
+                  <div style="font-size:15px;font-weight:800;" class="tabular" id="infoPosReal">Rp 0</div>
                 </div>
-                <div class="mini-box">
-                  <div class="mini-box-label">Sisa Pagu Pos</div>
-                  <div class="mini-box-val tabular" id="infoPosSisa">Rp 0</div>
+                <div class="summary-card" style="padding:12px 14px;">
+                  <div style="font-size:11px;color:var(--ink-muted);font-weight:700;">SISA POS</div>
+                  <div style="font-size:15px;font-weight:800;" class="tabular" id="infoPosSisa">Rp 0</div>
                 </div>
               </div>
 
@@ -1300,20 +1576,20 @@
                   <input type="text" class="control currency-input tabular" id="cairNominal" required placeholder="0" />
                 </div>
                 <div>
-                  <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Tahap / Keterangan (SP2D)</label>
+                  <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Tahap / Keterangan</label>
                   <input type="text" class="control" id="cairTahap" placeholder="Contoh: Tahap I / SP2D 001" />
                 </div>
               </div>
 
               <div style="display:flex;justify-content:flex-end;">
-                <button type="submit" class="btn btn-primary">Simpan Pencairan</button>
+                <button type="submit" class="btn btn-indigo">Simpan Pencairan</button>
               </div>
             </form>
 
-            <div style="margin-top:24px;">
-              <div class="card-header-row">
-                <span class="card-title">Log Riwayat Pencairan</span>
-                <span class="pill-badge tabular" id="logCountBadge">0 Transaksi</span>
+            <div style="margin-top:20px;">
+              <div class="section-heading-row">
+                <span class="section-heading" style="font-size:15px;">Log Riwayat Pencairan</span>
+                <span class="badge indigo tabular" id="logCountBadge">0 Transaksi</span>
               </div>
               <div class="table-wrap">
                 <table>
@@ -1335,10 +1611,10 @@
             </div>
           </div>
 
-          <div class="card hidden" id="subpanelPagu">
-            <div class="card-header-row">
-              <span class="card-title">Form Input / Update Pagu Anggaran Desa</span>
-              <span class="pill-badge">6 Murni + 6 SILPA</span>
+          <div class="surface-card hidden" id="subpanelPagu">
+            <div class="section-heading-row">
+              <span class="section-heading" style="font-size:15px;">Form Input / Update Pagu Anggaran</span>
+              <span class="badge indigo">6 Murni + 6 SILPA</span>
             </div>
 
             <form id="paguForm">
@@ -1363,10 +1639,10 @@
               <div class="pos-input-grid" id="paguPosInputs"></div>
 
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-                <div class="tabular" style="font-size:14px;font-weight:700;">
+                <div class="tabular" style="font-size:13.5px;font-weight:800;">
                   Total Pagu Input: <span id="paguFormTotal">Rp 0</span>
                 </div>
-                <button type="submit" class="btn btn-primary">Simpan / Perbarui Pagu</button>
+                <button type="submit" class="btn btn-indigo">Simpan / Perbarui Pagu</button>
               </div>
             </form>
           </div>
@@ -1375,28 +1651,29 @@
     </main>
   </div>
 
+  <!-- Modal Riwayat Pencairan Desa -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-panel">
-      <div class="card-header-row">
+      <div class="section-heading-row">
         <div>
-          <span class="card-title" id="modalDesaTitle">Riwayat Pencairan Desa</span>
-          <div style="font-size:12.5px;color:var(--ink-secondary);" id="modalDesaMeta">-</div>
+          <span class="section-heading" id="modalDesaTitle">Riwayat Pencairan Desa</span>
+          <div style="font-size:12px;color:var(--ink-secondary);" id="modalDesaMeta">-</div>
         </div>
-        <button class="btn btn-secondary btn-sm" id="closeModalBtn">Tutup</button>
+        <button class="btn btn-light btn-sm" id="closeModalBtn">Tutup</button>
       </div>
 
-      <div class="mini-stats-row" style="grid-template-columns:repeat(3,1fr);">
-        <div class="mini-box">
-          <div class="mini-box-label">Total Pagu Desa</div>
-          <div class="mini-box-val tabular" id="modalTotalPagu">Rp 0</div>
+      <div class="summary-grid-4" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px;">
+        <div class="summary-card" style="padding:12px 14px;">
+          <div style="font-size:11px;color:var(--ink-muted);font-weight:700;">TOTAL PAGU</div>
+          <div style="font-size:15px;font-weight:800;" class="tabular" id="modalTotalPagu">Rp 0</div>
         </div>
-        <div class="mini-box">
-          <div class="mini-box-label">Total Realisasi</div>
-          <div class="mini-box-val tabular" id="modalTotalReal">Rp 0</div>
+        <div class="summary-card" style="padding:12px 14px;">
+          <div style="font-size:11px;color:var(--ink-muted);font-weight:700;">TOTAL REALISASI</div>
+          <div style="font-size:15px;font-weight:800;" class="tabular" id="modalTotalReal">Rp 0</div>
         </div>
-        <div class="mini-box">
-          <div class="mini-box-label">Sisa Pagu</div>
-          <div class="mini-box-val tabular" id="modalSisaPagu">Rp 0</div>
+        <div class="summary-card" style="padding:12px 14px;">
+          <div style="font-size:11px;color:var(--ink-muted);font-weight:700;">SISA PAGU</div>
+          <div style="font-size:15px;font-weight:800;" class="tabular" id="modalSisaPagu">Rp 0</div>
         </div>
       </div>
 
@@ -1418,36 +1695,36 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFaOdFuDFn2o4-R10CySsBxdVFBDXMjiIAop8v438RA2iu29d2Mc5pDSIpy6qjzQviyw/exec";
-    const SESSION_KEY = "sikka_keuangan_desa_session_v3";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyVgauHo4TFKCCNj1jOmQWYBioeLNgTfi9vGV_dAjXPRtfh-uQqvSdfioJX9hxZagx6nQ/exec";
+    const SESSION_KEY = "sikka_keuangan_desa_session_v4";
 
     const POS_CONFIG = [
-      { key: "DDS", label: "DDS", full: "Dana Desa", group: "MURNI", featured: "featured-green" },
-      { key: "SILPA_DDS", label: "SILPA DDS", full: "SILPA Dana Desa", group: "SILPA", featured: "standard" },
-      { key: "ADD", label: "ADD", full: "Alokasi Dana Desa", group: "MURNI", featured: "featured-dark" },
-      { key: "SILPA_ADD", label: "SILPA ADD", full: "SILPA Alokasi Dana Desa", group: "SILPA", featured: "standard" },
-      { key: "BKK", label: "BKK", full: "Bantuan Keuangan Kabupaten", group: "MURNI", featured: "standard" },
-      { key: "SILPA_BKK", label: "SILPA BKK", full: "SILPA Bantuan Keuangan Kab.", group: "SILPA", featured: "standard" },
-      { key: "BHP", label: "BHP", full: "Bagi Hasil Pajak & Retribusi", group: "MURNI", featured: "standard" },
-      { key: "SILPA_BHP", label: "SILPA BHP", full: "SILPA Bagi Hasil Pajak & Ret.", group: "SILPA", featured: "standard" },
-      { key: "PADes", label: "PADes", full: "Pendapatan Asli Desa", group: "MURNI", featured: "standard" },
-      { key: "SILPA_PADes", label: "SILPA PADes", full: "SILPA Pendapatan Asli Desa", group: "SILPA", featured: "standard" },
-      { key: "DLL", label: "DLL", full: "Pendapatan Lain-Lain", group: "MURNI", featured: "standard" },
-      { key: "SILPA_DLL", label: "SILPA DLL", full: "SILPA Pendapatan Lain-Lain", group: "SILPA", featured: "standard" }
+      { key: "DDS", label: "DDS", full: "Dana Desa", group: "MURNI" },
+      { key: "SILPA_DDS", label: "SILPA DDS", full: "SILPA Dana Desa", group: "SILPA" },
+      { key: "ADD", label: "ADD", full: "Alokasi Dana Desa", group: "MURNI" },
+      { key: "SILPA_ADD", label: "SILPA ADD", full: "SILPA Alokasi Dana Desa", group: "SILPA" },
+      { key: "BKK", label: "BKK", full: "Bantuan Keuangan Kabupaten", group: "MURNI" },
+      { key: "SILPA_BKK", label: "SILPA BKK", full: "SILPA Bantuan Keuangan Kab.", group: "SILPA" },
+      { key: "BHP", label: "BHP", full: "Bagi Hasil Pajak & Retribusi", group: "MURNI" },
+      { key: "SILPA_BHP", label: "SILPA BHP", full: "SILPA Bagi Hasil Pajak & Ret.", group: "SILPA" },
+      { key: "PADes", label: "PADes", full: "Pendapatan Asli Desa", group: "MURNI" },
+      { key: "SILPA_PADes", label: "SILPA PADes", full: "SILPA Pendapatan Asli Desa", group: "SILPA" },
+      { key: "DLL", label: "DLL", full: "Pendapatan Lain-Lain", group: "MURNI" },
+      { key: "SILPA_DLL", label: "SILPA DLL", full: "SILPA Pendapatan Lain-Lain", group: "SILPA" }
     ];
-
-    const MAIN_SOURCES = ["DDS", "ADD", "BKK", "BHP", "PADes", "DLL"];
 
     let state = {
       villages: [],
       logs: [],
       updatedAt: "",
       session: null,
+      rightPanelMode: "LOW_SERAPAN",
       filters: {
         kecamatan: "",
         desa: "",
         kelompok: "ALL",
-        search: ""
+        search: "",
+        statSource: "ALL"
       }
     };
 
@@ -1499,7 +1776,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3400);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
     async function sha256Hex(plainText) {
@@ -1531,9 +1808,7 @@
     }
 
     function getActorPayload() {
-      if (!state.session || !state.session.username || !state.session.passwordHash) {
-        return null;
-      }
+      if (!state.session || !state.session.username || !state.session.passwordHash) return null;
       return {
         username: state.session.username,
         passwordHash: state.session.passwordHash
@@ -1543,16 +1818,14 @@
     function renderSessionUI() {
       const u = state.session;
       const roleBadge = document.getElementById("roleBadge");
-      const sessionPill = document.getElementById("sessionPill");
-      const opName = document.getElementById("opName");
-      const opScope = document.getElementById("opScope");
-      const opAvatar = document.getElementById("opAvatar");
-      const railAvatar = document.getElementById("railUserBtn");
-      const opAuthBtn = document.getElementById("opAuthActionBtn");
+      const heroGreeting = document.getElementById("heroGreeting");
+      const bottomOperatorCard = document.getElementById("bottomOperatorCard");
+      const railLogoutBtn = document.getElementById("railLogoutBtn");
       const loginPanel = document.getElementById("loginPanel");
       const authWorkspace = document.getElementById("authWorkspace");
 
       if (u) {
+        const isFull = u.role === "admin_pmd" || (isAllScope(u.kecamatan) && isAllScope(u.desa));
         const initials = (u.namaLengkap || u.username || "OP")
           .replace(/^Bendahara_/i, "")
           .split(/[_\s]+/)
@@ -1562,19 +1835,20 @@
           .slice(0, 2)
           .toUpperCase();
 
-        const isFull = u.role === "admin_pmd" || (isAllScope(u.kecamatan) && isAllScope(u.desa));
         roleBadge.textContent = isFull ? "Admin PMD" : "Operator Desa";
-        sessionPill.textContent = "Aktif";
-        opName.textContent = u.namaLengkap || u.username;
-        opScope.textContent = isFull
+        heroGreeting.innerHTML = `Selamat datang,<br/>${escapeHtml(u.namaLengkap || u.username)}!`;
+
+        document.getElementById("opAvatar").textContent = initials || "OP";
+        document.getElementById("opName").textContent = u.namaLengkap || u.username;
+        document.getElementById("opScope").textContent = isFull
           ? "Akses Penuh Kabupaten Sikka"
           : `Desa ${u.desa || "-"}, Kec. ${u.kecamatan || "-"}`;
-        opAvatar.textContent = initials || "OP";
-        railAvatar.textContent = initials || "OP";
-        opAuthBtn.textContent = "Kelola Input";
 
+        bottomOperatorCard.classList.remove("hidden");
+        railLogoutBtn.classList.remove("hidden");
         loginPanel.classList.add("hidden");
         authWorkspace.classList.remove("hidden");
+
         document.getElementById("authUserTitle").textContent = `${u.namaLengkap} (${u.username})`;
         document.getElementById("authUserMeta").textContent =
           `Role: ${u.rawRole || u.role} • Wilayah: ${isFull ? "Semua Kecamatan & Desa" : `${u.desa} / ${u.kecamatan}`}`;
@@ -1582,13 +1856,10 @@
         applyRegionalRestrictionsToForms();
       } else {
         roleBadge.textContent = "Mode Publik";
-        sessionPill.textContent = "Publik";
-        opName.textContent = "Pengunjung Dashboard";
-        opScope.textContent = "Akses Baca Realisasi Desa";
-        opAvatar.textContent = "SK";
-        railAvatar.textContent = "SK";
-        opAuthBtn.textContent = "Login Operator";
+        heroGreeting.innerHTML = `Selamat datang,<br/>Keuangan Desa Sikka!`;
 
+        bottomOperatorCard.classList.add("hidden");
+        railLogoutBtn.classList.add("hidden");
         loginPanel.classList.remove("hidden");
         authWorkspace.classList.add("hidden");
       }
@@ -1619,7 +1890,6 @@
       const paguDesa = document.getElementById("paguDesa");
 
       const isFull = u.role === "admin_pmd" || (isAllScope(u.kecamatan) && isAllScope(u.desa));
-
       if (!isFull) {
         if (!isAllScope(u.kecamatan)) {
           cairKec.value = u.kecamatan;
@@ -1649,9 +1919,8 @@
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL, { method: "GET" });
         const data = await res.json();
-        if (data.status !== "ok") {
-          throw new Error(data.message || "Gagal memuat data.");
-        }
+        if (data.status !== "ok") throw new Error(data.message || "Gagal memuat data.");
+
         state.villages = Array.isArray(data.villages) ? data.villages : [];
         state.logs = Array.isArray(data.logs) ? data.logs : [];
         state.updatedAt = data.updatedAt || "";
@@ -1679,9 +1948,7 @@
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        if (data.status !== "ok") {
-          throw new Error(data.message || "Operasi gagal.");
-        }
+        if (data.status !== "ok") throw new Error(data.message || "Operasi gagal.");
         return data;
       } finally {
         setLoading(false);
@@ -1780,9 +2047,6 @@
 
       let totalPagu = 0;
       let totalRealisasi = 0;
-      let silpaPagu = 0;
-      let silpaReal = 0;
-
       const perKec = {};
 
       villages.forEach(v => {
@@ -1792,15 +2056,10 @@
         activeKeys.forEach(k => {
           const p = Number(v.pagu && v.pagu[k]) || 0;
           const r = Number(v.realisasi && v.realisasi[k]) || 0;
-          paguByPos[k] = (paguByPos[k] || 0) + p;
-          realByPos[k] = (realByPos[k] || 0) + r;
+          paguByPos[k] += p;
+          realByPos[k] += r;
           vPagu += p;
           vReal += r;
-        });
-
-        ["SILPA_DDS", "SILPA_ADD", "SILPA_BKK", "SILPA_BHP", "SILPA_PADes", "SILPA_DLL"].forEach(sk => {
-          silpaPagu += Number(v.pagu && v.pagu[sk]) || 0;
-          silpaReal += Number(v.realisasi && v.realisasi[sk]) || 0;
         });
 
         totalPagu += vPagu;
@@ -1823,8 +2082,6 @@
         totalRealisasi,
         sisaPagu,
         persenSerapan,
-        silpaPagu,
-        silpaReal,
         paguByPos,
         realByPos,
         perKec: Object.values(perKec).sort((a, b) => b.pagu - a.pagu)
@@ -1835,174 +2092,233 @@
       const filtered = getFilteredVillages();
       const agg = computeAggregates(filtered);
 
-      document.getElementById("bannerTotalPagu").textContent = formatRupiah(agg.totalPagu);
-      document.getElementById("bannerMeta").textContent =
-        `Realisasi: ${formatRupiah(agg.totalRealisasi)} • Sisa Pagu: ${formatRupiah(agg.sisaPagu)}`;
-
-      document.getElementById("kpiTotalDesa").textContent = filtered.length.toLocaleString("id-ID");
-      document.getElementById("kpiKecHint").textContent = `${agg.perKec.length} Kecamatan`;
-
-      document.getElementById("kpiPaguShort").textContent = formatShortRupiah(agg.totalPagu);
-      document.getElementById("kpiPaguFull").textContent = formatRupiah(agg.totalPagu);
-
-      document.getElementById("kpiRealShort").textContent = formatShortRupiah(agg.totalRealisasi);
-      document.getElementById("kpiRealFull").textContent = formatRupiah(agg.totalRealisasi);
-
-      document.getElementById("kpiRatio").textContent = agg.persenSerapan.toFixed(2).replace(".", ",") + "%";
-      document.getElementById("kpiSisaHint").textContent = `Sisa: ${formatShortRupiah(agg.sisaPagu)}`;
-
-      document.getElementById("miniSilpaVal").textContent =
-        `${formatShortRupiah(agg.silpaPagu)} / ${formatShortRupiah(agg.silpaReal)}`;
-      document.getElementById("miniSisaVal").textContent = formatShortRupiah(agg.sisaPagu);
-
-      const pctClamped = Math.max(0, Math.min(100, agg.persenSerapan));
-      const arcLength = 267;
-      const offset = arcLength - (pctClamped / 100) * arcLength;
-      document.getElementById("gaugeArc").style.strokeDashoffset = offset;
-      document.getElementById("gaugePctText").textContent = Math.round(pctClamped) + "%";
-      document.getElementById("gaugeSubText").textContent =
-        `${formatShortRupiah(agg.totalRealisasi)} dari ${formatShortRupiah(agg.totalPagu)}`;
-
-      document.getElementById("opStatDesa").textContent = filtered.length;
-      document.getElementById("opStatTx").textContent = state.logs.length;
-
       const scopeParts = [];
       if (state.filters.kecamatan) scopeParts.push("Kec. " + state.filters.kecamatan);
       if (state.filters.desa) scopeParts.push("Desa " + state.filters.desa);
-      document.getElementById("chartScopeLabel").textContent =
-        scopeParts.length ? scopeParts.join(" • ") : "Kabupaten Sikka";
+      const scopeText = scopeParts.length ? scopeParts.join(" • ") : "Kabupaten Sikka";
 
-      renderMultiSeriesChart(agg);
+      document.getElementById("scopeBadge").textContent = scopeText;
+      document.getElementById("summarySubNote").textContent =
+        `${filtered.length} Desa • ${agg.perKec.length} Kecamatan`;
+
+      document.getElementById("heroPaguSummary").textContent =
+        `Pagu Aktif: ${formatRupiah(agg.totalPagu)} • Realisasi: ${formatRupiah(agg.totalRealisasi)}`;
+
+      document.getElementById("sumDesaVal").textContent = `${filtered.length.toLocaleString("id-ID")} desa`;
+      document.getElementById("sumKecText").textContent = `${agg.perKec.length} kecamatan`;
+
+      document.getElementById("sumPaguVal").textContent = formatShortRupiah(agg.totalPagu);
+      document.getElementById("sumPaguShort").textContent = formatRupiah(agg.totalPagu);
+
+      const realPct = Math.max(0, Math.min(100, agg.persenSerapan));
+      const sisaPct = Math.max(0, 100 - realPct);
+
+      document.getElementById("sumRealVal").textContent = formatShortRupiah(agg.totalRealisasi);
+      document.getElementById("sumRealPct").textContent = realPct.toFixed(1).replace(".", ",") + "%";
+      document.getElementById("sumRealBar").style.width = realPct + "%";
+
+      document.getElementById("sumSisaVal").textContent = formatShortRupiah(agg.sisaPagu);
+      document.getElementById("sumSisaPct").textContent = sisaPct.toFixed(1).replace(".", ",") + "%";
+      document.getElementById("sumSisaBar").style.width = sisaPct + "%";
+
+      document.getElementById("qaTxCount").textContent = `${state.logs.length} log`;
+      document.getElementById("qaDesaCount").textContent = `${filtered.length}`;
+      document.getElementById("opStatDesa").textContent = `${filtered.length}`;
+      document.getElementById("opStatTx").textContent = `${state.logs.length}`;
+
+      renderRightPanelLogs(filtered);
+      renderDarkStatsCard(filtered, agg);
+      renderBars(agg);
       renderPosCards(agg);
-      renderProgressBars(agg);
       renderVillagesTable(filtered);
       renderLogsTable();
     }
 
-    function renderMultiSeriesChart(agg) {
-      const container = document.getElementById("multiSeriesChartContainer");
-      const labels = MAIN_SOURCES;
-      const paguSeries = labels.map(k => agg.paguByPos[k] || 0);
-      const realSeries = labels.map(k => agg.realByPos[k] || 0);
-      const maxVal = Math.max(1, ...paguSeries, ...realSeries);
+    function renderRightPanelLogs(filteredVillages) {
+      const container = document.getElementById("recentLogsList");
+      const titleEl = document.getElementById("rightPanelTitle");
+      const linkBtn = document.getElementById("seeAllLogsBtn");
 
-      const width = 540;
-      const height = 185;
-      const padL = 52;
-      const padR = 16;
-      const padT = 16;
-      const padB = 28;
-      const plotW = width - padL - padR;
-      const plotH = height - padT - padB;
+      const allowedKeys = new Set(
+        filteredVillages.map(v => `${v.kecamatan.toLowerCase()}||${v.desa.toLowerCase()}`)
+      );
 
-      const getX = idx => padL + (idx / Math.max(1, labels.length - 1)) * plotW;
-      const getY = val => padT + plotH - (val / maxVal) * plotH;
+      const scopedLogs = state.logs.filter(l =>
+        allowedKeys.has(`${String(l.kecamatan || "").toLowerCase()}||${String(l.desa || "").toLowerCase()}`)
+      );
 
-      const paguPts = paguSeries.map((v, i) => `${getX(i)},${getY(v)}`).join(" ");
-      const realPts = realSeries.map((v, i) => `${getX(i)},${getY(v)}`).join(" ");
+      if (scopedLogs.length > 0) {
+        state.rightPanelMode = "RECENT_LOGS";
+        titleEl.textContent = "Pencairan Terakhir";
+        linkBtn.textContent = "Lihat semua";
 
-      const areaPts = `${padL},${padT + plotH} ` +
-        paguSeries.map((v, i) => `${getX(i)},${getY(v)}`).join(" ") +
-        ` ${getX(labels.length - 1)},${padT + plotH}`;
+        container.innerHTML = scopedLogs.slice(0, 2).map(l => `
+          <div class="agenda-item">
+            <div class="agenda-left">
+              <div class="agenda-icon">${escapeHtml(l.sumberDana || "TRX")}</div>
+              <div>
+                <div class="agenda-title">${escapeHtml(l.desa)} • ${formatRupiah(l.nominalCair)}</div>
+                <div class="agenda-sub">${escapeHtml(l.tanggalCair || l.timestamp)} • Kec. ${escapeHtml(l.kecamatan)}</div>
+              </div>
+            </div>
+            <span class="tag-pill">${escapeHtml(l.sumberDana)}</span>
+          </div>
+        `).join("");
+        return;
+      }
 
-      const gridLines = [0, 0.5, 1].map(t => {
-        const y = padT + plotH - t * plotH;
-        const lbl = formatShortRupiah(maxVal * t).replace("Rp ", "");
-        return `
-          <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="#edf0ec" stroke-width="1" />
-          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#86938c">${lbl}</text>
+      state.rightPanelMode = "LOW_SERAPAN";
+      titleEl.textContent = "Serapan Terendah (0%)";
+      linkBtn.textContent = "Lihat tabel";
+
+      const lowestVillages = filteredVillages
+        .slice()
+        .sort((a, b) => {
+          const pctA = Number(a.persenSerapan) || 0;
+          const pctB = Number(b.persenSerapan) || 0;
+          if (pctA !== pctB) return pctA - pctB;
+          return (Number(b.totalPagu) || 0) - (Number(a.totalPagu) || 0);
+        })
+        .slice(0, 2);
+
+      if (!lowestVillages.length) {
+        container.innerHTML = `
+          <div class="agenda-item">
+            <div class="agenda-left">
+              <div class="agenda-icon rose">0%</div>
+              <div>
+                <div class="agenda-title">Belum ada data desa aktif</div>
+                <div class="agenda-sub">Sesuaikan filter wilayah atau klik Sync</div>
+              </div>
+            </div>
+            <span class="tag-pill rose">0%</span>
+          </div>
         `;
-      }).join("");
+        return;
+      }
 
-      const xLabels = labels.map((lb, i) =>
-        `<text x="${getX(i)}" y="${height - 7}" text-anchor="middle" font-size="10.5" fill="#5c6962">${lb}</text>`
-      ).join("");
-
-      const paguDots = paguSeries.map((v, i) =>
-        `<circle cx="${getX(i)}" cy="${getY(v)}" r="4" fill="#2d533e"><title>${labels[i]} Pagu: ${formatRupiah(v)}</title></circle>`
-      ).join("");
-
-      const realDots = realSeries.map((v, i) =>
-        `<circle cx="${getX(i)}" cy="${getY(v)}" r="4" fill="#dc2646"><title>${labels[i]} Realisasi: ${formatRupiah(v)}</title></circle>`
-      ).join("");
-
-      container.innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;display:block;">
-          ${gridLines}
-          <polygon points="${areaPts}" fill="rgba(45, 83, 62, 0.10)" />
-          <polyline fill="none" stroke="#2d533e" stroke-width="2.5" points="${paguPts}" />
-          <polyline fill="none" stroke="#dc2646" stroke-width="2.5" points="${realPts}" />
-          ${paguDots}
-          ${realDots}
-          ${xLabels}
-        </svg>
-      `;
-    }
-
-    function renderPosCards(agg) {
-      const grid = document.getElementById("posCardsGrid");
-      grid.innerHTML = POS_CONFIG.map(p => {
-        const pagu = agg.paguByPos[p.key] || 0;
-        const real = agg.realByPos[p.key] || 0;
-        const sisa = pagu - real;
-        const pct = pagu > 0 ? ((real / pagu) * 100).toFixed(1) : "0.0";
-
+      container.innerHTML = lowestVillages.map(v => {
+        const pct = Number(v.persenSerapan) || 0;
+        const pctLabel = pct.toFixed(1).replace(".", ",") + "%";
         return `
-          <div class="pos-card ${p.featured}">
-            <div>
-              <div class="pos-top">
-                <span class="pos-badge">${p.group}</span>
-                <span style="font-size:12px;font-weight:700;" class="tabular">${pct}%</span>
-              </div>
-              <div class="pos-name">${escapeHtml(p.label)}</div>
-              <div class="pos-sub">${escapeHtml(p.full)}</div>
-            </div>
-            <div>
-              <div class="pos-amount tabular">${formatRupiah(real)}</div>
-              <div class="pos-foot tabular">
-                <span>Pagu: ${formatShortRupiah(pagu)}</span>
-                <span>Sisa: ${formatShortRupiah(sisa)}</span>
+          <div class="agenda-item clickable" data-kec="${escapeAttr(v.kecamatan)}" data-desa="${escapeAttr(v.desa)}">
+            <div class="agenda-left">
+              <div class="agenda-icon rose">${escapeHtml(pctLabel)}</div>
+              <div>
+                <div class="agenda-title">${escapeHtml(v.desa)} • ${formatShortRupiah(v.totalPagu)}</div>
+                <div class="agenda-sub">Kec. ${escapeHtml(v.kecamatan)} • Realisasi: ${formatRupiah(v.totalRealisasi)}</div>
               </div>
             </div>
+            <span class="tag-pill rose">${escapeHtml(pctLabel)}</span>
           </div>
         `;
       }).join("");
+
+      container.querySelectorAll(".agenda-item.clickable").forEach(el => {
+        el.addEventListener("click", () => openVillageModal(el.dataset.kec, el.dataset.desa));
+      });
     }
 
-    function renderProgressBars(agg) {
-      const posListEl = document.getElementById("posProgressList");
-      posListEl.innerHTML = POS_CONFIG.map(p => {
+    function renderDarkStatsCard(filteredVillages, agg) {
+      const src = state.filters.statSource;
+      let pVal = agg.totalPagu;
+      let rVal = agg.totalRealisasi;
+
+      if (src !== "ALL") {
+        pVal = agg.paguByPos[src] || 0;
+        rVal = agg.realByPos[src] || 0;
+      }
+      const sVal = pVal - rVal;
+      const pct = pVal > 0 ? Math.max(0, Math.min(100, (rVal / pVal) * 100)) : 0;
+
+      document.getElementById("darkPaguVal").textContent = formatShortRupiah(pVal);
+      document.getElementById("darkRealVal").textContent = formatShortRupiah(rVal);
+      document.getElementById("darkSisaVal").textContent = formatShortRupiah(sVal);
+
+      const circ = 326.7;
+      document.getElementById("donutRingProgress").style.strokeDashoffset = circ - (pct / 100) * circ;
+      document.getElementById("donutPctText").textContent = Math.round(pct) + "%";
+
+      let high = 0, mid = 0, low = 0, zero = 0;
+      filteredVillages.forEach(v => {
+        const ratio = Number(v.persenSerapan) || 0;
+        if (ratio >= 75) high++;
+        else if (ratio >= 40) mid++;
+        else if (ratio > 0) low++;
+        else zero++;
+      });
+
+      document.getElementById("serapanTierLegend").innerHTML = `
+        <div class="legend-item"><span class="legend-swatch" style="background:#34d399;"></span><span>≥ 75% (${high})</span></div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#ffab40;"></span><span>40–74% (${mid})</span></div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#a78bfa;"></span><span>1–39% (${low})</span></div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#fb7185;"></span><span>0% (${zero})</span></div>
+      `;
+    }
+
+    function renderBars(agg) {
+      document.getElementById("posBarsContainer").innerHTML = POS_CONFIG.map(p => {
         const pagu = agg.paguByPos[p.key] || 0;
         const real = agg.realByPos[p.key] || 0;
         const pct = pagu > 0 ? Math.min(100, (real / pagu) * 100) : 0;
         return `
           <div>
-            <div class="bar-item-head tabular">
+            <div class="bar-row-head tabular">
               <strong>${escapeHtml(p.label)}</strong>
               <span>${formatShortRupiah(real)} / ${formatShortRupiah(pagu)} (${pct.toFixed(1)}%)</span>
             </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${pct}%"></div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;background:var(--indigo-rail);"></div>
             </div>
           </div>
         `;
       }).join("");
 
-      const kecListEl = document.getElementById("kecProgressList");
-      kecListEl.innerHTML = agg.perKec.map(k => {
+      document.getElementById("kecBarsContainer").innerHTML = agg.perKec.map(k => {
         const pct = k.pagu > 0 ? Math.min(100, (k.realisasi / k.pagu) * 100) : 0;
         return `
           <div>
-            <div class="bar-item-head tabular">
-              <strong>${escapeHtml(k.kecamatan)} <span style="font-weight:400;color:var(--ink-muted);">(${k.desaCount} desa • Pagu ${formatShortRupiah(k.pagu)})</span></strong>
-              <span>${formatShortRupiah(k.realisasi)} (${pct.toFixed(1)}%)</span>
+            <div class="bar-row-head tabular">
+              <strong>${escapeHtml(k.kecamatan)} <span style="font-weight:400;color:var(--ink-muted);">(${k.desaCount} desa)</span></strong>
+              <span>${formatShortRupiah(k.realisasi)} / ${formatShortRupiah(k.pagu)} (${pct.toFixed(1)}%)</span>
             </div>
-            <div class="bar-track">
-              <div class="bar-fill ${pct < 40 ? "crimson" : ""}" style="width:${pct}%"></div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;background:${pct >= 50 ? "var(--mint)" : "var(--hero-orange)"};"></div>
             </div>
           </div>
         `;
-      }).join("") || `<div style="font-size:13px;color:var(--ink-muted);">Belum ada data kecamatan.</div>`;
+      }).join("") || `<div style="font-size:12.5px;color:var(--ink-muted);">Belum ada data kecamatan.</div>`;
+    }
+
+    function renderPosCards(agg) {
+      document.getElementById("posCardsGrid").innerHTML = POS_CONFIG.map(p => {
+        const pagu = agg.paguByPos[p.key] || 0;
+        const real = agg.realByPos[p.key] || 0;
+        const sisa = pagu - real;
+        const pct = pagu > 0 ? Math.min(100, (real / pagu) * 100) : 0;
+
+        return `
+          <div class="pos-item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge indigo">${p.group}</span>
+              <span class="badge tabular">${pct.toFixed(1)}%</span>
+            </div>
+            <div>
+              <div style="font-size:15px;font-weight:800;">${escapeHtml(p.label)} — ${escapeHtml(p.full)}</div>
+              <div style="font-size:18px;font-weight:800;margin-top:4px;" class="tabular">${formatRupiah(real)}</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-secondary);margin-bottom:5px;" class="tabular">
+                <span>Pagu: ${formatShortRupiah(pagu)}</span>
+                <span>Sisa: ${formatShortRupiah(sisa)}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%;background:var(--indigo-rail);"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderVillagesTable(villages) {
@@ -2010,7 +2326,7 @@
       document.getElementById("tableRowCount").textContent = `${villages.length} Desa`;
 
       if (!villages.length) {
-        tbody.innerHTML = `<tr><td colspan="19" style="text-align:center;padding:24px;color:var(--ink-muted);">Tidak ada data desa yang cocok dengan filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="19" style="text-align:center;padding:22px;color:var(--ink-muted);">Tidak ada data desa sesuai filter.</td></tr>`;
         return;
       }
 
@@ -2036,9 +2352,7 @@
       }).join("");
 
       tbody.querySelectorAll("tr.clickable-row").forEach(tr => {
-        tr.addEventListener("click", () => {
-          openVillageModal(tr.dataset.kec, tr.dataset.desa);
-        });
+        tr.addEventListener("click", () => openVillageModal(tr.dataset.kec, tr.dataset.desa));
       });
     }
 
@@ -2047,14 +2361,14 @@
       if (!v) return;
 
       document.getElementById("modalDesaTitle").textContent = `Desa ${v.desa} — Kec. ${v.kecamatan}`;
-      document.getElementById("modalDesaMeta").textContent = `Tahun Anggaran ${v.tahun || "-"} • Penyerapan ${Number(v.persenSerapan || 0).toFixed(2)}%`;
+      document.getElementById("modalDesaMeta").textContent =
+        `Tahun ${v.tahun || "-"} • Serapan ${Number(v.persenSerapan || 0).toFixed(2)}%`;
       document.getElementById("modalTotalPagu").textContent = formatRupiah(v.totalPagu);
       document.getElementById("modalTotalReal").textContent = formatRupiah(v.totalRealisasi);
       document.getElementById("modalSisaPagu").textContent = formatRupiah(v.sisaPagu);
 
       const logs = v.logs || [];
-      const body = document.getElementById("modalLogsBody");
-      body.innerHTML = logs.length ? logs.map(l => `
+      document.getElementById("modalLogsBody").innerHTML = logs.length ? logs.map(l => `
         <tr>
           <td class="tabular">${escapeHtml(l.tanggalCair || l.timestamp)}</td>
           <td><strong>${escapeHtml(l.sumberDana)}</strong></td>
@@ -2062,7 +2376,7 @@
           <td>${escapeHtml(l.tahapKeterangan || "-")}</td>
           <td>${escapeHtml(l.operator || "-")}</td>
         </tr>
-      `).join("") : `<tr><td colspan="5" style="text-align:center;padding:18px;color:var(--ink-muted);">Belum ada riwayat pencairan untuk desa ini.</td></tr>`;
+      `).join("") : `<tr><td colspan="5" style="text-align:center;padding:16px;color:var(--ink-muted);">Belum ada riwayat pencairan.</td></tr>`;
 
       document.getElementById("detailModal").classList.add("show");
     }
@@ -2091,22 +2405,18 @@
           <td>${escapeHtml(l.tahapKeterangan || "-")}</td>
           <td>${escapeHtml(l.operator || "-")}</td>
           <td>
-            <button class="btn btn-crimson btn-sm" onclick="handleDeletePencairan('${escapeAttr(l.idTransaksi)}')">Hapus</button>
+            <button class="btn btn-rose btn-sm" onclick="handleDeletePencairan('${escapeAttr(l.idTransaksi)}')">Hapus</button>
           </td>
         </tr>
-      `).join("") : `<tr><td colspan="8" style="text-align:center;padding:18px;color:var(--ink-muted);">Belum ada log pencairan.</td></tr>`;
+      `).join("") : `<tr><td colspan="8" style="text-align:center;padding:16px;color:var(--ink-muted);">Belum ada log pencairan.</td></tr>`;
     }
 
     async function handleDeletePencairan(idTransaksi) {
       if (!state.session) return showToast("Silakan login terlebih dahulu.");
-      if (!confirm("Hapus transaksi pencairan ini dari Log_Pencairan?")) return;
+      if (!confirm("Hapus transaksi ini dari Log_Pencairan?")) return;
       try {
-        await postToScript({
-          action: "deletePencairan",
-          actor: getActorPayload(),
-          idTransaksi
-        });
-        showToast("Transaksi berhasil dihapus.");
+        await postToScript({ action: "deletePencairan", actor: getActorPayload(), idTransaksi });
+        showToast("Transaksi dihapus.");
         await fetchDashboardData();
       } catch (err) {
         showToast("Gagal menghapus: " + err.message);
@@ -2114,8 +2424,7 @@
     }
 
     function buildPaguInputs() {
-      const wrap = document.getElementById("paguPosInputs");
-      wrap.innerHTML = POS_CONFIG.map(p => `
+      document.getElementById("paguPosInputs").innerHTML = POS_CONFIG.map(p => `
         <div class="pos-input-box">
           <label for="pagu_${p.key}">${escapeHtml(p.label)} (${p.group})</label>
           <input type="text" class="control currency-input tabular pagu-field" data-key="${p.key}" id="pagu_${p.key}" placeholder="0" />
@@ -2155,26 +2464,20 @@
         ...POS_CONFIG.flatMap(p => [`Pagu_${p.key}`, `Realisasi_${p.key}`]),
         "Total_Realisasi", "Sisa_Pagu", "Persen_Serapan"
       ];
-
       const lines = [headers.join(",")];
       villages.forEach((v, i) => {
-        const row = [
+        lines.push([
           i + 1,
-          csvCell(v.tahun),
-          csvCell(v.kecamatan),
-          csvCell(v.desa),
+          `"${String(v.tahun ?? "").replace(/"/g, '""')}"`,
+          `"${String(v.kecamatan ?? "").replace(/"/g, '""')}"`,
+          `"${String(v.desa ?? "").replace(/"/g, '""')}"`,
           v.totalPagu || 0,
-          ...POS_CONFIG.flatMap(p => [
-            (v.pagu && v.pagu[p.key]) || 0,
-            (v.realisasi && v.realisasi[p.key]) || 0
-          ]),
+          ...POS_CONFIG.flatMap(p => [(v.pagu && v.pagu[p.key]) || 0, (v.realisasi && v.realisasi[p.key]) || 0]),
           v.totalRealisasi || 0,
           v.sisaPagu || 0,
           v.persenSerapan || 0
-        ];
-        lines.push(row.join(","));
+        ].join(","));
       });
-
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2182,11 +2485,6 @@
       a.download = "Realisasi_Keuangan_Desa_Sikka_2026.csv";
       a.click();
       URL.revokeObjectURL(url);
-    }
-
-    function csvCell(val) {
-      const s = String(val ?? "").replace(/"/g, '""');
-      return `"${s}"`;
     }
 
     function escapeHtml(str) {
@@ -2201,47 +2499,56 @@
       return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    function switchSection(sectionName) {
-      const map = {
-        overview: { el: "sectionOverview", btn: "navOverview", title: "Keuangan Desa Sikka" },
-        pos: { el: "sectionPos", btn: "navPos", title: "12 Pos Dana & SILPA" },
-        table: { el: "sectionTable", btn: "navTable", title: "Rekapitulasi per Desa" },
-        input: { el: "sectionInput", btn: "navInput", title: "Input Pagu & Pencairan" }
+    function switchSection(name, subtab = null) {
+      const sections = {
+        overview: { el: "sectionOverview", btn: "navOverview" },
+        pos: { el: "sectionPos", btn: "navPos" },
+        table: { el: "sectionTable", btn: "navTable" },
+        input: { el: "sectionInput", btn: "navInput" }
       };
-
-      Object.values(map).forEach(m => {
-        document.getElementById(m.el).classList.add("hidden");
-        document.getElementById(m.btn).classList.remove("active");
+      Object.values(sections).forEach(s => {
+        document.getElementById(s.el).classList.add("hidden");
+        document.getElementById(s.btn).classList.remove("active");
       });
+      const active = sections[name] || sections.overview;
+      document.getElementById(active.el).classList.remove("hidden");
+      document.getElementById(active.btn).classList.add("active");
 
-      const target = map[sectionName] || map.overview;
-      document.getElementById(target.el).classList.remove("hidden");
-      document.getElementById(target.btn).classList.add("active");
-      document.getElementById("pageGreeting").textContent = target.title;
+      if (name === "input" && subtab === "pagu") {
+        document.getElementById("subpanelPagu").classList.remove("hidden");
+        document.getElementById("subpanelPencairan").classList.add("hidden");
+        document.getElementById("subtabPaguBtn").className = "btn btn-indigo";
+        document.getElementById("subtabPencairanBtn").className = "btn btn-light";
+      } else if (name === "input") {
+        document.getElementById("subpanelPencairan").classList.remove("hidden");
+        document.getElementById("subpanelPagu").classList.add("hidden");
+        document.getElementById("subtabPencairanBtn").className = "btn btn-indigo";
+        document.getElementById("subtabPaguBtn").className = "btn btn-light";
+      }
     }
 
     function bindEvents() {
       document.querySelectorAll(".rail-btn[data-section]").forEach(btn => {
         btn.addEventListener("click", () => switchSection(btn.dataset.section));
       });
-
+      document.getElementById("railBrandBtn").addEventListener("click", () => switchSection("overview"));
       document.getElementById("railUserBtn").addEventListener("click", () => switchSection("input"));
-      document.getElementById("opAuthActionBtn").addEventListener("click", () => switchSection("input"));
-      document.getElementById("quickInputBtn").addEventListener("click", () => switchSection("input"));
-      document.getElementById("bannerToInputBtn").addEventListener("click", () => switchSection("input"));
-
-      document.getElementById("subtabPencairanBtn").addEventListener("click", () => {
-        document.getElementById("subpanelPencairan").classList.remove("hidden");
-        document.getElementById("subpanelPagu").classList.add("hidden");
-        document.getElementById("subtabPencairanBtn").className = "btn btn-primary";
-        document.getElementById("subtabPaguBtn").className = "btn btn-secondary";
+      document.getElementById("quickInputBtn").addEventListener("click", () => switchSection("input", "pencairan"));
+      document.getElementById("seeAllLogsBtn").addEventListener("click", () => {
+        if (state.rightPanelMode === "LOW_SERAPAN") switchSection("table");
+        else switchSection("input", "pencairan");
       });
+      document.getElementById("qaPencairan").addEventListener("click", () => switchSection("input", "pencairan"));
+      document.getElementById("qaPagu").addEventListener("click", () => switchSection("input", "pagu"));
+      document.getElementById("qaTabel").addEventListener("click", () => switchSection("table"));
+      document.getElementById("qaPos").addEventListener("click", () => switchSection("pos"));
 
-      document.getElementById("subtabPaguBtn").addEventListener("click", () => {
-        document.getElementById("subpanelPagu").classList.remove("hidden");
-        document.getElementById("subpanelPencairan").classList.add("hidden");
-        document.getElementById("subtabPaguBtn").className = "btn btn-primary";
-        document.getElementById("subtabPencairanBtn").className = "btn btn-secondary";
+      document.getElementById("subtabPencairanBtn").addEventListener("click", () => switchSection("input", "pencairan"));
+      document.getElementById("subtabPaguBtn").addEventListener("click", () => switchSection("input", "pagu"));
+
+      document.getElementById("statSourceSelect").addEventListener("change", e => {
+        state.filters.statSource = e.target.value;
+        renderAll();
       });
 
       document.getElementById("paguDesa").addEventListener("change", () => {
@@ -2274,7 +2581,7 @@
       });
 
       document.getElementById("resetFilterBtn").addEventListener("click", () => {
-        state.filters = { kecamatan: "", desa: "", kelompok: "ALL", search: "" };
+        state.filters = { kecamatan: "", desa: "", kelompok: "ALL", search: "", statSource: state.filters.statSource };
         document.getElementById("filterKecamatan").value = "";
         document.getElementById("filterDesa").value = "";
         document.getElementById("filterKelompok").value = "ALL";
@@ -2294,7 +2601,6 @@
         const username = document.getElementById("loginUsername").value.trim();
         const plainPass = document.getElementById("loginPassword").value;
         const passwordHash = await sha256Hex(plainPass);
-
         try {
           const res = await postToScript({ action: "login", username, passwordHash });
           saveSession(res.user, passwordHash);
@@ -2305,10 +2611,13 @@
         }
       });
 
-      document.getElementById("logoutBtn").addEventListener("click", () => {
+      const doLogout = () => {
         clearSession();
         showToast("Anda telah logout.");
-      });
+      };
+      document.getElementById("logoutBtn").addEventListener("click", doLogout);
+      document.getElementById("bottomLogoutBtn").addEventListener("click", doLogout);
+      document.getElementById("railLogoutBtn").addEventListener("click", doLogout);
 
       document.getElementById("cairKecamatan").addEventListener("change", () => {
         populateCairDesaOptions();
@@ -2334,14 +2643,9 @@
         const real = v && v.realisasi ? Number(v.realisasi[sumberDana] || 0) : 0;
         const sisa = pagu - real;
 
-        if (nominalCair <= 0) {
-          return showToast("Besaran pencairan harus lebih dari Rp 0.");
-        }
-
+        if (nominalCair <= 0) return showToast("Besaran pencairan harus lebih dari Rp 0.");
         if (nominalCair > sisa) {
-          const ok = confirm(
-            `Peringatan: Pencairan (${formatRupiah(nominalCair)}) melebihi sisa pagu pos ${sumberDana} (${formatRupiah(sisa)}). Tetap simpan?`
-          );
+          const ok = confirm(`Pencairan (${formatRupiah(nominalCair)}) melebihi sisa pagu pos ${sumberDana} (${formatRupiah(sisa)}). Tetap simpan?`);
           if (!ok) return;
         }
 
@@ -2359,10 +2663,10 @@
           });
           document.getElementById("cairNominal").value = "";
           document.getElementById("cairTahap").value = "";
-          showToast("Pencairan dana berhasil disimpan.");
+          showToast("Pencairan dana tersimpan.");
           await fetchDashboardData();
         } catch (err) {
-          showToast("Gagal menyimpan pencairan: " + err.message);
+          showToast("Gagal menyimpan: " + err.message);
         }
       });
 
@@ -2373,7 +2677,6 @@
         const tahun = document.getElementById("paguTahun").value.trim();
         const kecamatan = document.getElementById("paguKecamatan").value.trim();
         const desa = document.getElementById("paguDesa").value.trim();
-
         const pagu = {};
         document.querySelectorAll(".pagu-field").forEach(inp => {
           pagu[inp.dataset.key] = parseCurrencyInput(inp.value);
@@ -2388,7 +2691,7 @@
             desa,
             pagu
           });
-          showToast("Pagu anggaran desa berhasil disimpan.");
+          showToast("Pagu anggaran tersimpan.");
           await fetchDashboardData();
         } catch (err) {
           showToast("Gagal menyimpan pagu: " + err.message);
